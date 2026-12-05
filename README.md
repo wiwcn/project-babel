@@ -47,6 +47,7 @@ print(result.final_state.state_id)
 ## 文档
 
 - [系统架构](docs/ARCHITECTURE.md)
+- [研究基础与设计影响](docs/RESEARCH-FOUNDATION.md)
 - [实现路线图与验收门槛](docs/ROADMAP.md)
 - [Babel DSL 规范草案](docs/DSL-SPEC.md)
 - [ADR-0001：可复现性与历史记录](docs/adr/0001-reproducibility-and-provenance.md)
