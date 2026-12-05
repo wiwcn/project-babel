@@ -9,7 +9,7 @@ PROJECT BABEL 的目标是实现一个确定性、可复现、可验证的语言
 
 ## 当前能力
 
-当前版本正在建立最小可运行的形式化核心：强类型语言对象、种子驱动的可复现初始化、结构化历史事件，以及一个可检查的演化路径。实现进度以测试与本仓库代码为准，尚未实现的范围见 [路线图](docs/ROADMAP.md)。
+当前版本包含强类型音素/概念/词条对象、种子驱动初始化、上下文音变、摘要化快照、来源事件和显式事件调度器。这只是内核起步切片，不包含 DSL 解析器、完整历史重放、自动创新模型、方言、形态句法引擎或语言档案导出。实现进度以代码和测试为准，详见 [路线图](docs/ROADMAP.md)。
 
 ## 原则
 
@@ -30,7 +30,19 @@ python -m pip install -e '.[dev]'
 pytest
 ```
 
-示例与 CLI 使用方法将在最小内核合并后补全。项目不应对尚未实现的能力提供虚假成功输出。
+当前 API 可按显式规则推进逻辑时间：
+
+```python
+from babel import PlannedSoundChange, SoundChange, generate_language, simulate
+
+language = generate_language(seed=42)
+segments = [phoneme.symbol for phoneme in language.phonemes]
+plan = [PlannedSoundChange(1_000, SoundChange("demo-shift", segments[0], segments[1]))]
+result = simulate(language, plan, until_year=100_000)
+print(result.final_state.state_id)
+```
+
+目前调度器只执行调用者提供的音变，不会自主发明创新；同一逻辑年份暂只允许一个规则。示例见 [`examples/bootstrap.py`](examples/bootstrap.py)。项目不应对尚未实现的能力提供虚假成功输出。
 
 ## 文档
 
