@@ -1,0 +1,301 @@
+# 语料与文献（自动生成，可被系统自身解析）
+
+# Proto-Babel
+
+## proto 期（约 0 年）
+
+- 【declarative】`bθəə xəxɛ`
+  - 注记：V:oath.MOODIND.PERSON3.TENSEPRES S:tomorrow.NUMBERPLUR
+- 【declarative】`ptsəə θɛxɛ`
+  - 注记：V:open.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES S:pull-ing.NUMBERPLUR
+- 【interrogative】`txəə əjə pwə`
+  - 注记：V:hold.MOODIND.PERSON3.TENSEPRES S:iron Q:q
+- 【interrogative】`dzəə xsə pwə`
+  - 注记：V:hear.MOODIND.PERSON3.TENSEPRES S:wheel Q:q
+- 【negative】`twə dzsəə dnɛ pməmə xənə`
+  - 注记：NEG:not V:language.MOODIND.PERSON3.TENSEPRES S:eagle O:bird.CASEACC ADJ:empty.DEGREEPOS
+- 【negative】`twə mjəə jə tsəkjənə xsəmə`
+  - 注记：NEG:not V:courage.MOODIND.PERSON3.TENSEPRES S:smoke ADJ:salty.DEGREEPOS O:wheel.CASEACC
+- 【imperative】`dədzjə pəmɛ θwənə`
+  - 注记：V:make.MOODIMP.PERSON2.TENSEPRES O:rice.CASEACC.NUMBERPLUR ADJ:white.DEGREEPOS
+- 【imperative】`ʒŋədzjə nəmɛ`
+  - 注记：V:feeling.MOODIMP.PERSON2.TENSEPRES O:chief-er.CASEACC.NUMBERPLUR
+- 【wh_question】`ʒməə əbə əbəmɛ ksənə`
+  - 注记：V:play.MOODIND.PERSON3.TENSEPRES S:who O:food.CASEACC.NUMBERPLUR ADJ:sour.DEGREEPOS
+- 【wh_question】`θsɛə ə tmə`
+  - 注记：V:ability.MOODIND.PERSON3.TENSEPRES S:earth O:what
+- 【compound】`xəə ə dʒə smə təə kdzə dmənə dzəmɛ pwənə`
+  - 注记：V:dance.MOODIND.PERSON3.TENSEPRES S:forest O:join-ing CONJ:and V:cry.MOODIND.PERSON3.TENSEPRES S:foot ADJ:red.DEGREEPOS O:moon.CASEACC.NUMBERPLUR ADJ:light.DEGREEPOS
+- 【compound】`bθəə ə smə xəə snə tʒəmə`
+  - 注记：V:oath.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES S:clothing CONJ:and V:dance.MOODIND.PERSON3.TENSEPRES S:big-big-fruit O:little-earth.CASEACC
+- 【narrative】`θsə rsɛ btsɛxɛ tŋə nwə θsə θɛ ʒŋɛ smə θsə ŋə ə pdzənə smə xəə xɛ dzɛŋɛ nwə ʒwəə bwəəxɛ smə`
+  - 注记：COP:be PRED:sweet S:bridge.NUMBERPLUR S:artifact-place REL:rel COP:be PRED:rough S:action-ing CONJ:and COP:be PRED:sharp S:little-chief-er ADJ:gray.DEGREEPOS CONJ:and V:sin.MOODIND.PERSON3.TENSEPRES S:drop-ing S:money REL:rel V:state.MOODIND.PERSON3.TENSEPRES S:little-nose.NUMBERPLUR CONJ:and
+- 【imperative】`θsədzjə θətsəmə`
+  - 注记：V:go.MOODIMP.PERSON2.TENSEPRES O:air.CASEACC
+- 【interrogative】`θsə bəmə nəbə θɛnə pwə`
+  - 注记：COP:be PRED:dirty S:mountain ADJ:rough.DEGREEPOS Q:q
+- 【imperative】`dədzjə dɛmə xənə`
+  - 注记：V:betray.MOODIMP.PERSON2.TENSEPRES O:fat.CASEACC ADJ:warm.DEGREEPOS
+- 【interrogative】`θsə ʒnɛ bsə θʒənə pwə`
+  - 注记：COP:be PRED:hot S:shield ADJ:narrow.DEGREEPOS Q:q
+
+## ancient 期（约 5000 年）
+
+- 【declarative】`tsɛə ŋwəə səbənə`
+  - 注记：V:refuse.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES S:big-sheep ADJ:dull.DEGREEPOS
+- 【declarative】`θsə səbə ə`
+  - 注记：COP:be PRED:dull S:forest
+- 【interrogative】`θsə θmə ə pθənə pwə`
+  - 注记：COP:be PRED:long S:forest ADJ:short.DEGREEPOS Q:q
+- 【interrogative】`jəkəə tʒəxɛ pwə`
+  - 注记：V:tired.MOODIND.PERSON3.TENSEPRES S:knowledge.NUMBERPLUR Q:q
+- 【negative】`twə dznɛə əə ŋə`
+  - 注记：NEG:not V:judge.MOODIND.PERSON3.TENSEPRES S:middle O:star
+- 【negative】`twə kəə ŋjə bxənə`
+  - 注记：NEG:not V:cause-die.MOODIND.PERSON3.TENSEPRES S:weave-place ADJ:blue.DEGREEPOS
+- 【imperative】`kxədzjə mjəmə`
+  - 注记：V:hungry.MOODIMP.PERSON2.TENSEPRES O:big-art.CASEACC
+- 【imperative】`nwədzjə ʒəmə`
+  - 注记：V:law.MOODIMP.PERSON2.TENSEPRES O:sun.CASEACC
+- 【wh_question】`kəəə əbə θʒəəmə rsɛnə`
+  - 注记：V:see.MOODIND.PERSON3.TENSEPRES S:who O:follow-er.CASEACC ADJ:sweet.DEGREEPOS
+- 【wh_question】`snəə pəə tmə`
+  - 注记：V:cure.MOODIND.PERSON3.TENSEPRES S:husband O:what
+- 【compound】`dzwəə dəə dxəmə smə θsə də kɛŋɛ`
+  - 注记：V:death.MOODIND.PERSON3.TENSEPRES S:bow O:big-iron.CASEACC CONJ:and COP:be PRED:new S:night
+- 【compound】`θsə əxə ɛ drənə smə xənəə əwəxɛ ttsənə ə`
+  - 注记：COP:be PRED:cold S:meaning ADJ:wet.DEGREEPOS CONJ:and V:relation.MOODIND.PERSON3.TENSEPRES S:big-fruit.NUMBERPLUR ADJ:heavy.DEGREEPOS O:forest
+- 【narrative】`θsə səə ŋjə θsə drə dzsə smə xəə bθəxɛ nəmə tswəə wəbə kəʒə nwə kθəə əəxɛ smə`
+  - 注记：COP:be PRED:big S:animal COP:be PRED:wet S:winter CONJ:and V:dance.MOODIND.PERSON3.TENSEPRES S:little-hand.NUMBERPLUR O:daughter.CASEACC V:do.MOODIND.PERSON3.TENSEPRES S:big-face-place S:big-blood REL:rel V:teach.MOODIND.PERSON3.TENSEPRES S:day.NUMBERPLUR CONJ:and
+- 【imperative】`mjədzjə wəmə`
+  - 注记：V:find.MOODIMP.PERSON2.TENSEPRES O:cloud.CASEACC
+- 【interrogative】`xəə rətsə bxənə pwə`
+  - 注记：V:body.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES S:big-bottom ADJ:blue.DEGREEPOS Q:q
+- 【imperative】`ŋəjədzjə ʒŋɛmə səbənə`
+  - 注记：V:act.MOODIMP.PERSON2.TENSEPRES O:action-ing.CASEACC ADJ:dull.DEGREEPOS
+- 【interrogative】`xŋɛə ə əmə ŋənə pwə`
+  - 注记：V:witness.MOODIND.PERSON3.TENSEPRES S:big-house O:forest.CASEACC ADJ:sharp.DEGREEPOS Q:q
+
+## middle 期（约 11000 年）
+
+- 【declarative】`sŋəə mə sənə`
+  - 注记：V:take.MOODIND.PERSON3.TENSEPRES S:river ADJ:bad.DEGREEPOS
+- 【declarative】`θsə θwə wə`
+  - 注记：COP:be PRED:black S:cow
+- 【interrogative】`θsə də məxɛ ŋjənə pwə`
+  - 注记：COP:be PRED:new S:water.NUMBERPLUR ADJ:curved.DEGREEPOS Q:q
+- 【interrogative】`dŋəə tŋə pwə`
+  - 注记：V:lose.MOODIND.PERSON3.TENSEPRES S:cloth Q:q
+- 【negative】`θsə swə rə`
+  - 注记：COP:be PRED:straight S:meat
+- 【negative】`θsə θwə tsʒə`
+  - 注记：COP:be PRED:white S:morning
+- 【imperative】`pɛʒɛdzjə pxətsəmə tsŋənə`
+  - 注记：V:know.MOODIMP.PERSON2.TENSEPRES O:autumn.CASEACC ADJ:yellow.DEGREEPOS
+- 【imperative】`dzʒədzjə əwəmə`
+  - 注记：V:remain.MOODIMP.PERSON2.TENSEPRES O:big-fruit.CASEACC
+- 【wh_question】`ʒwəə əbə xəmə`
+  - 注记：V:seek.MOODIND.PERSON3.TENSEPRES S:who O:tomorrow.CASEACC
+- 【wh_question】`ʒməə əbə wəθəmɛ səənə`
+  - 注记：V:play.MOODIND.PERSON3.TENSEPRES S:who O:sheep.CASEACC.NUMBERPLUR ADJ:big.DEGREEPOS
+- 【compound】`ɛə pəxɛ θwənə θəə smə xəə θəə`
+  - 注记：V:follow.MOODIND.PERSON3.TENSEPRES S:deer.NUMBERPLUR ADJ:white.DEGREEPOS O:rain CONJ:and V:fall.MOODIND.PERSON3.TENSEPRES S:rain
+- 【compound】`θsə drə xɛjɛ smə θsə bəmə xəxə θwənə`
+  - 注记：COP:be PRED:wet S:grain CONJ:and COP:be PRED:dirty S:flesh ADJ:white.DEGREEPOS
+- 【narrative】`rəŋəə nə kmənə mə smə nwəə də djəmə tsɛə xə kənə kməə ɾəθəxɛ tsŋənə bxɛ nwə brɛə ʒə smə`
+  - 注记：V:social.MOODIND.PERSON3.TENSEPRES S:hair ADJ:cool.DEGREEPOS O:little-snake CONJ:and V:drop.MOODIND.PERSON3.TENSEPRES S:eye O:time.CASEACC V:refuse.MOODIND.PERSON3.TENSEPRES S:tomorrow ADJ:ugly.DEGREEPOS V:lie.MOODIND.PERSON3.TENSEPRES S:change.NUMBERPLUR ADJ:yellow.DEGREEPOS S:border REL:rel V:begin.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES S:baby CONJ:and
+- 【imperative】`dzsədzjə nəmə`
+  - 注记：V:language.MOODIMP.PERSON2.TENSEPRES O:hair.CASEACC
+- 【interrogative】`mjəə wəə ksənə əə pwə`
+  - 注记：V:find.MOODIND.PERSON3.TENSEPRES S:pot ADJ:sour.DEGREEPOS O:head Q:q
+- 【imperative】`kəədzjə bəmə ttsənə`
+  - 注记：V:see.MOODIMP.PERSON2.TENSEPRES O:boat.CASEACC ADJ:heavy.DEGREEPOS
+- 【interrogative】`dznəə tmə bxənə pwə`
+  - 注记：V:name.MOODIND.PERSON3.TENSEPRES S:black-ness ADJ:blue.DEGREEPOS Q:q
+
+## modern 期（约 18000 年）
+
+- 【declarative】`məɾəə ɾjə`
+  - 注记：V:ill.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES S:spirit
+- 【declarative】`θsə səbə θə ŋɛɛnə`
+  - 注记：COP:be PRED:dull S:nose ADJ:clean.DEGREEPOS
+- 【interrogative】`pdzəə dzə kmənə pwə`
+  - 注记：V:sow.MOODIND.PERSON3.TENSEPRES S:family ADJ:cool.DEGREEPOS Q:q
+- 【interrogative】`bθəə əxɛ pwə`
+  - 注记：V:oath.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES S:grandmother.NUMBERPLUR Q:q
+- 【negative】`θsə kə nə`
+  - 注记：COP:be PRED:ugly S:daughter
+- 【negative】`twə bθəə dzsə xənə`
+  - 注记：NEG:not V:oath.MOODIND.PERSON3.TENSEPRES S:winter ADJ:warm.DEGREEPOS
+- 【imperative】`dədzjə ktsəmə`
+  - 注记：V:betray.MOODIMP.PERSON2.TENSEPRES O:root.CASEACC
+- 【imperative】`kədzjə dʒəmə pwənə`
+  - 注记：V:carry.MOODIMP.PERSON2.TENSEPRES O:join-ing.CASEACC ADJ:light.DEGREEPOS
+- 【wh_question】`dŋərəə əjə tmə`
+  - 注记：V:wound.MOODIND.PERSON3.TENSEPRES S:iron O:what
+- 【wh_question】`brərəə nəbə tmə`
+  - 注记：V:king.MOODIND.PERSON3.TENSEPRES S:mountain O:what
+- 【compound】`rŋəməə θɛ əjə dənə smə rənəə krə θwənə`
+  - 注记：V:stand.MOODIND.PERSON3.TENSEPRES S:pull-ing O:iron ADJ:new.DEGREEPOS CONJ:and V:must.MOODIND.PERSON3.TENSEPRES S:side ADJ:white.DEGREEPOS
+- 【compound】`ŋwəə trə sənə θəmə smə pʒəə mə`
+  - 注记：V:skill.MOODIND.PERSON3.TENSEPRES S:spring ADJ:bad.DEGREEPOS O:goat.CASEACC CONJ:and V:wisdom.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES S:little-always
+- 【narrative】`tssəə kə ʒəmə rŋəməə dzəə wə dzmənə dxəə mwɛ tsŋənə smə sŋəə nəxɛ θsə dəbə twə smə θsə ŋə θə xənə`
+  - 注记：V:work.MOODIND.PERSON3.TENSEPRES S:big-sand O:sun.CASEACC V:stand.MOODIND.PERSON3.TENSEPRES S:pig O:metal ADJ:green.DEGREEPOS V:face.MOODIND.PERSON3.TENSEPRES S:little-ear ADJ:yellow.DEGREEPOS CONJ:and V:take.MOODIND.PERSON3.TENSEPRES S:daughter.NUMBERPLUR COP:be PRED:dry S:little-time CONJ:and COP:be PRED:sharp S:goat ADJ:full.DEGREEPOS
+- 【imperative】`xənədzjə tŋəmɛ θwənə`
+  - 注记：V:relation.MOODIMP.PERSON2.TENSEPRES O:artifact-place.CASEACC.NUMBERPLUR ADJ:white.DEGREEPOS
+- 【interrogative】`dzŋəə tmə dəbənə bθəxɛ pwə`
+  - 注记：V:swim.MOODIND.PERSON3.TENSEPRES S:black-ness ADJ:dry.DEGREEPOS O:little-hand.NUMBERPLUR Q:q
+- 【imperative】`dzŋədzjə xəəmə`
+  - 注记：V:swim.MOODIMP.PERSON2.TENSEPRES O:seed.CASEACC
+- 【interrogative】`ʒməə tɛtjɛ sənə xsəmɛ pwə`
+  - 注记：V:play.MOODIND.PERSON3.TENSEPRES S:big-rain ADJ:bad.DEGREEPOS O:wheel.CASEACC.NUMBERPLUR Q:q
+
+# Proto-Babel-c
+
+## proto 期（约 0 年）
+
+- 【declarative】`btsə dzəə`
+  - 注记：S:bridge V:cause-sew.MOODIND.PERSON3.TENSEPRES
+- 【declarative】`kə ŋjənə ə ʒŋəə`
+  - 注记：O:big-sand ADJ:curved.DEGREEPOS S:meaning V:feeling.MOODIND.PERSON3.TENSEPRES
+- 【interrogative】`əwə θsə də pwə`
+  - 注记：S:leaf COP:be PRED:new Q:q
+- 【interrogative】`mə θsə səə pwə`
+  - 注记：S:fire COP:be PRED:big Q:q
+- 【negative】`ŋəə θnənə θsə dmə`
+  - 注记：S:sand.NUMBERPLUR ADJ:fast.DEGREEPOS COP:be PRED:red
+- 【negative】`kxə θənə θsə bxə`
+  - 注记：S:arm ADJ:rough.DEGREEPOS COP:be PRED:blue
+- 【imperative】`əwəmə əədzjə`
+  - 注记：O:big-fruit.CASEACC V:leave.MOODIMP.PERSON2.TENSEPRES
+- 【imperative】`bxəmə dzmənə rnədzjə`
+  - 注记：O:border.CASEACC.NUMBERPLUR ADJ:green.DEGREEPOS V:stranger.MOODIMP.PERSON2.TENSEPRES
+- 【wh_question】`tmə nəə θwənə ʒnəə`
+  - 注记：O:what S:chief-er.NUMBERPLUR ADJ:black.DEGREEPOS V:scatter.MOODIND.PERSON3.TENSEPRES
+- 【wh_question】`ʒŋəmə θwənə əbə ʒjəə`
+  - 注记：O:action-ing.CASEACC.NUMBERPLUR ADJ:black.DEGREEPOS S:who V:cognition.MOODIND.PERSON3.TENSEPRES
+- 【compound】`ə səwəə smə twəmə ŋjə əənə təə`
+  - 注记：S:big-house V:harm.MOODIND.PERSON3.TENSEPRES CONJ:and O:little-time.CASEACC S:weave-place ADJ:slow.DEGREEPOS V:peace.MOODIND.PERSON3.TENSEPRES
+- 【compound】`rmə nətssəə smə ŋə θsə θwə`
+  - 注记：S:country V:cause-push.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES CONJ:and S:sand COP:be PRED:small
+- 【narrative】`dxə nwə nə ŋjənə txəə smə θə tŋəə smə bxə ŋənə jəkəə ʒəə bdzəə ttsənə əə tŋəə ŋəə`
+  - 注记：S:word REL:rel S:insect ADJ:curved.DEGREEPOS V:hold.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES CONJ:and S:pull-ing V:afraid.MOODIND.PERSON3.TENSEPRES CONJ:and S:border ADJ:sharp.DEGREEPOS V:tired.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES O:baby.NUMBERPLUR S:leg.NUMBERPLUR ADJ:heavy.DEGREEPOS V:memory.MOODIND.PERSON3.TENSEPRES S:cloth.NUMBERPLUR V:enter.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES
+- 【imperative】`tdzəmə swədzjə`
+  - 注记：O:salt.CASEACC V:cause-push.MOODIMP.PERSON2.TENSEPRES
+- 【interrogative】`dmə əə pwə`
+  - 注记：S:bone V:body.MOODIND.PERSON3.TENSEPRES Q:q
+- 【imperative】`rŋəmə ədzjə`
+  - 注记：O:gold.CASEACC V:dance.MOODIMP.PERSON2.TENSEPRES
+- 【interrogative】`dzəə ŋəənə tʒə səənə xəə pwə`
+  - 注记：O:pig ADJ:clean.DEGREEPOS S:knowledge ADJ:big.DEGREEPOS V:luck.MOODIND.PERSON3.TENSEPRES Q:q
+
+## ancient 期（约 5000 年）
+
+- 【declarative】`θəmə kəθənə wənə θʒənə dznəə`
+  - 注记：O:come-place.CASEACC.NUMBERPLUR ADJ:good.DEGREEPOS S:grandfather ADJ:narrow.DEGREEPOS V:judge.MOODIND.PERSON3.TENSEPRES
+- 【declarative】`ktsə θsə ə`
+  - 注记：S:root COP:be PRED:full
+- 【interrogative】`trə θənə θsə xə pwə`
+  - 注记：S:spring ADJ:rough.DEGREEPOS COP:be PRED:warm Q:q
+- 【interrogative】`kəŋəə θmənə θsə xə pwə`
+  - 注记：S:night.NUMBERPLUR ADJ:long.DEGREEPOS COP:be PRED:warm Q:q
+- 【negative】`kəə pməə pdzənə twə dzwəə`
+  - 注记：O:rope.NUMBERPLUR S:bird.NUMBERPLUR ADJ:gray.DEGREEPOS NEG:not V:death.MOODIND.PERSON3.TENSEPRES
+- 【negative】`trə θsə nəjə`
+  - 注记：S:spring COP:be PRED:smooth
+- 【imperative】`dzəmə dznədzjə`
+  - 注记：O:moon.CASEACC V:judge.MOODIMP.PERSON2.TENSEPRES
+- 【imperative】`ŋjəmə dzwədzjə`
+  - 注记：O:weave-place.CASEACC.NUMBERPLUR V:death.MOODIMP.PERSON2.TENSEPRES
+- 【wh_question】`tmə jə xənə əxsəə`
+  - 注记：O:what S:finger ADJ:warm.DEGREEPOS V:send.MOODIND.PERSON3.TENSEPRES
+- 【wh_question】`tmə sə kəθənə bəə`
+  - 注记：O:what S:poison ADJ:good.DEGREEPOS V:laugh.MOODIND.PERSON3.TENSEPRES
+- 【compound】`nə xəə smə dmə θsə əə`
+  - 注记：S:hair V:crime.MOODIND.PERSON3.TENSEPRES CONJ:and S:bone COP:be PRED:slow
+- 【compound】`kəmə mwə tsŋənə brərəə smə xəəmə ŋjənə θnə əə`
+  - 注记：O:wind.CASEACC.NUMBERPLUR S:little-ear ADJ:yellow.DEGREEPOS V:king.MOODIND.PERSON3.TENSEPRES CONJ:and O:seed.CASEACC ADJ:curved.DEGREEPOS S:food V:lead.MOODIND.PERSON3.TENSEPRES
+- 【narrative】`wəθə pdzənə əə dnə nwə krəmə θmənə kəə snəə smə səkə səənə dsəə smə tʒə kjəə wəbə θmənə brəə`
+  - 注记：S:sheep ADJ:gray.DEGREEPOS V:born.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES S:dusk REL:rel O:side.CASEACC ADJ:long.DEGREEPOS S:big-sand.NUMBERPLUR V:cure.MOODIND.PERSON3.TENSEPRES CONJ:and S:insect ADJ:big.DEGREEPOS V:think.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES CONJ:and S:little-earth V:cause-afraid.MOODIND.PERSON3.TENSEPRES S:big-face-place ADJ:long.DEGREEPOS V:sorrow.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES
+- 【imperative】`ʒəwəmə dmənə bθədzjə`
+  - 注记：O:boy.CASEACC ADJ:red.DEGREEPOS V:transfer.MOODIMP.PERSON2.TENSEPRES
+- 【interrogative】`kəmə swə pdzənə dzsəə pwə`
+  - 注记：O:wind.CASEACC S:child ADJ:gray.DEGREEPOS V:language.MOODIND.PERSON3.TENSEPRES Q:q
+- 【imperative】`wəxəmə xnənə rwədzjə`
+  - 注记：O:grass.CASEACC ADJ:round.DEGREEPOS V:steal.MOODIMP.PERSON2.TENSEPRES
+- 【interrogative】`rətsə dzəbəə pwə`
+  - 注记：S:big-bottom V:order.MOODIND.PERSON3.TENSEPRES Q:q
+
+## middle 期（约 11000 年）
+
+- 【declarative】`xəə əʒəə`
+  - 注记：S:close-ing.NUMBERPLUR V:joy.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES
+- 【declarative】`sə ptsəə`
+  - 注记：S:poison V:open.MOODIND.PERSON3.TENSEPRES
+- 【interrogative】`təə bəmənə rsəə pwə`
+  - 注记：S:bread.NUMBERPLUR ADJ:dirty.DEGREEPOS V:hide.MOODIND.PERSON3.TENSEPRES Q:q
+- 【interrogative】`əwə dzəə pwə`
+  - 注记：S:leaf V:hear.MOODIND.PERSON3.TENSEPRES Q:q
+- 【negative】`wəθəə twə sənəə`
+  - 注记：S:sheep.NUMBERPLUR NEG:not V:punishment.MOODIND.PERSON3.TENSEPRES
+- 【negative】`məmə θmənə ŋə pθənə twə tssəə`
+  - 注记：O:water.CASEACC ADJ:long.DEGREEPOS S:tree ADJ:short.DEGREEPOS NEG:not V:guest.MOODIND.PERSON3.TENSEPRES
+- 【imperative】`djəmə kədzjə`
+  - 注记：O:time.CASEACC V:accept.MOODIMP.PERSON2.TENSEPRES
+- 【imperative】`səmə tədzjə`
+  - 注记：O:beer.CASEACC V:peace.MOODIMP.PERSON2.TENSEPRES
+- 【wh_question】`tmə kdzə θwənə dzsəə`
+  - 注记：O:what S:foot ADJ:white.DEGREEPOS V:language.MOODIND.PERSON3.TENSEPRES
+- 【wh_question】`tmə də təə`
+  - 注记：O:what S:man V:body.MOODIND.PERSON3.TENSEPRES
+- 【compound】`də θwənə xə dmənə brərəə smə wəmə əə ʒwəə`
+  - 注记：O:man ADJ:small.DEGREEPOS S:rice ADJ:red.DEGREEPOS V:king.MOODIND.PERSON3.TENSEPRES CONJ:and O:cloud.CASEACC S:grandmother.NUMBERPLUR V:artifact.MOODIND.PERSON3.TENSEPRES
+- 【compound】`dzə θsə ʒnə smə bʒəŋəmə xə əə`
+  - 注记：S:ear COP:be PRED:hot CONJ:and O:village.CASEACC S:tomorrow V:follow.MOODIND.PERSON3.TENSEPRES
+- 【narrative】`θə ɾəbəə θʒənə tssəə əjə wəə smə pmə rsəə θə nwə dzə dzəə smə səmə dzsə kəθənə θʒəə smə θə kmənə rsəə`
+  - 注记：O:come-place S:lake.NUMBERPLUR ADJ:narrow.DEGREEPOS V:guest.MOODIND.PERSON3.TENSEPRES S:iron V:say.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES CONJ:and S:bird V:alliance.MOODIND.PERSON3.TENSEPRES S:come-place REL:rel S:road V:cause-sew.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES CONJ:and O:beer.CASEACC.NUMBERPLUR S:winter ADJ:good.DEGREEPOS V:promise.MOODIND.PERSON3.TENSEPRES CONJ:and S:pull-ing ADJ:cool.DEGREEPOS V:hide.MOODIND.PERSON3.TENSEPRES
+- 【imperative】`bdzəmə tədzjə`
+  - 注记：O:leg.CASEACC V:body.MOODIMP.PERSON2.TENSEPRES
+- 【interrogative】`də θsə θwə pwə`
+  - 注记：S:son COP:be PRED:black Q:q
+- 【imperative】`wəmə bxənə dznədzjə`
+  - 注记：O:cow.CASEACC.NUMBERPLUR ADJ:blue.DEGREEPOS V:judge.MOODIMP.PERSON2.TENSEPRES
+- 【interrogative】`ŋjə əwənə tswəə pwə`
+  - 注记：S:weave-place ADJ:cold.DEGREEPOS V:do.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES Q:q
+
+## modern 期（约 18000 年）
+
+- 【declarative】`nə xəə`
+  - 注记：S:hair V:nature.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES
+- 【declarative】`əmə səbənə bʒə bxənə dəə`
+  - 注记：O:mother.CASEACC.NUMBERPLUR ADJ:dull.DEGREEPOS S:big-ear ADJ:blue.DEGREEPOS V:make.MOODIND.PERSON3.TENSEPRES
+- 【interrogative】`əmə dzə dzətxəə pwə`
+  - 注记：O:earth.CASEACC S:family V:divide.MOODIND.PERSON3.TENSEPRES Q:q
+- 【interrogative】`kə θsə θə pwə`
+  - 注记：S:big-sand COP:be PRED:rough Q:q
+- 【negative】`wə rə twə θʒəə`
+  - 注记：O:cloud S:fox NEG:not V:promise.MOODIND.PERSON3.TENSEPRES
+- 【negative】`əə twə xəə`
+  - 注记：S:head NEG:not V:nature.MOODIND.PERSON3.TENSEPRES
+- 【imperative】`xŋəmə ʒnədzjə`
+  - 注记：O:wet-ness.CASEACC V:scatter.MOODIMP.PERSON2.TENSEPRES
+- 【imperative】`djəmə tsnədzjə`
+  - 注记：O:woman.CASEACC V:chief.MOODIMP.PERSON2.TENSEPRES
+- 【wh_question】`tmə ʒŋə xənə rnəə`
+  - 注记：O:what S:little-elder ADJ:warm.DEGREEPOS V:stranger.MOODIND.PERSON3.TENSEPRES
+- 【wh_question】`tmə nə ʒwəə`
+  - 注记：O:what S:chief-er V:artifact.MOODIND.PERSON3.TENSEPRES
+- 【compound】`djə tswə dəə smə dxəmə kənə nə tsŋənə nwəə`
+  - 注记：O:woman S:big-fat V:betray.MOODIND.PERSON3.TENSEPRES CONJ:and O:word.CASEACC ADJ:ugly.DEGREEPOS S:daughter ADJ:yellow.DEGREEPOS V:law.MOODIND.PERSON3.TENSEPRES
+- 【compound】`bdzə ənə dnə ʒnəə smə ə tsəə`
+  - 注记：O:leg ADJ:empty.DEGREEPOS S:dusk V:scatter.MOODIND.PERSON3.TENSEPRES CONJ:and S:drum V:build.MOODIND.PERSON3.TENSEPRES
+- 【narrative】`dzə θwənə əə smə kəʒə tsŋənə sŋəə ŋjəmə wə wəə smə nwəə dənə θsə nəjə məə θsə pdzə smə wəkrəə xəə ətsə θsə θə`
+  - 注记：S:moon ADJ:black.DEGREEPOS V:see.MOODIND.PERSON3.TENSEPRES CONJ:and S:big-blood ADJ:yellow.DEGREEPOS V:take.MOODIND.NUMBERPLUR.PERSON3.TENSEPRES O:weave-place.CASEACC.NUMBERPLUR S:metal V:answer.MOODIND.PERSON3.TENSEPRES CONJ:and S:long-ness.NUMBERPLUR ADJ:new.DEGREEPOS COP:be PRED:smooth S:water.NUMBERPLUR COP:be PRED:gray CONJ:and S:little-fat.NUMBERPLUR V:fall.MOODIND.PERSON3.TENSEPRES S:big-side COP:be PRED:rough
+- 【imperative】`kəmə kəədzjə`
+  - 注记：O:big-sand.CASEACC V:see.MOODIMP.PERSON2.TENSEPRES
+- 【interrogative】`dəəmə θmənə dzə dzʒəə pwə`
+  - 注记：O:bow.CASEACC ADJ:long.DEGREEPOS S:moon V:remain.MOODIND.PERSON3.TENSEPRES Q:q
+- 【imperative】`tŋəmə əxsədzjə`
+  - 注记：O:house.CASEACC V:send.MOODIMP.PERSON2.TENSEPRES
+- 【interrogative】`dzəə θsə θnə pwə`
+  - 注记：S:family.NUMBERPLUR COP:be PRED:fast Q:q

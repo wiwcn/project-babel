@@ -1,109 +1,107 @@
-import pytest
+import unittest
 
-from babel import BabelDSLError, parse_dsl, simulate
+from babel.dsl import (DSLSyntaxError, load_program, normalize, parse_dsl,
+                       tokenize)
 
-VALID_SOURCE = """
-LANGUAGE Proto-A VERSION 0.1
-
-PHONOLOGY {
-  CONSONANTS: p t k f m n s
-  VOWELS: a i u
-  SYLLABLE: (C)V
-}
-MORPHOLOGY {
-  TYPE: AGGLUTINATIVE
-  PLURAL: suffix "na"
-}
-SYNTAX {
-  ORDER: SOV
-}
-EVOLUTION {
-  RULE p-to-f PRIORITY 10 AT 1000 {
-    SOUND_CHANGE p -> f / _ i
-    PROBABILITY 1/2
-  }
+SAMPLE = """
+LANGUAGE Proto-A {
+    PHONOLOGY {
+        CONSONANTS: p t k m n s
+        VOWELS: a i u
+        SYLLABLE: (C)V(C)
+        STRESS: initial
+        TONE: false
+    }
+    MORPHOLOGY {
+        TYPE: AGGLUTINATIVE
+        ORDER: SUFFIX
+        AFFIX NOUN NUMBER=PLURAL: -na
+        AFFIX VERB TENSE=PAST: -ta
+    }
+    SYNTAX {
+        ORDER: SOV
+        ADPOSITION: POST
+        QUESTION: PARTICLE
+    }
+    EVOLUTION {
+        PHONO_RATE: 1.2
+        SOUND_CHANGE {
+            TARGET: p
+            REPLACEMENT: f
+            LEFT: ""
+            RIGHT: _i
+            PROB: 0.4
+            ACTIVE: 0-2000
+            PRIORITY: 10
+        }
+    }
+    DIALECT { ENABLED: true GROUPS: 3 SPLIT_THRESHOLD: 5 CONTACT: 0.5 }
+    SIMULATION { YEARS: 5000 SEED: 7 }
 }
 """
 
 
-def test_parse_and_instantiate_dsl_definition() -> None:
-    definition = parse_dsl(VALID_SOURCE)
-    state = definition.instantiate(seed=42)
-    symbols = {phoneme.symbol for phoneme in state.phonemes}
+class TestDSL(unittest.TestCase):
+    def test_tokenize(self):
+        toks = tokenize("A: 1 2\n# comment\nB { }")
+        kinds = [t[0] for t in toks]
+        self.assertIn("NL", kinds)
 
-    assert definition.name == "Proto-A"
-    assert definition.version == "0.1"
-    assert definition.morphology_type == "agglutinative"
-    assert definition.plural_suffix == "na"
-    assert definition.basic_word_order == "SOV"
-    assert state.syllable_shape == "(C)V"
-    assert state.morphology_type == "agglutinative"
-    assert state.plural_suffix == "na"
-    assert state.basic_word_order == "SOV"
-    assert set(definition.consonants + definition.vowels) == symbols
-    assert definition.rules[0].rule.probability_numerator == 1
-    assert definition.rules[0].rule.probability_denominator == 2
+    def test_parse_sections(self):
+        prog = parse_dsl(SAMPLE)
+        self.assertEqual(prog.errors, [])
+        self.assertIn("LANGUAGE", prog.sections)
+        ph = prog.sections["LANGUAGE"].entries.get("PHONOLOGY")
+        self.assertIsNotNone(ph)
 
+    def test_normalize(self):
+        spec = load_program(SAMPLE)
+        self.assertEqual(spec.errors, [])
+        self.assertEqual(spec.language_name, "Proto-A")
+        self.assertEqual(spec.phonology["consonants"], ["p", "t", "k", "m", "n", "s"])
+        self.assertEqual(spec.syntax["order"], "SOV")
+        self.assertEqual(len(spec.sound_changes), 1)
+        self.assertEqual(spec.simulation["years"], 5000)
+        affs = spec.morphology.get("affixes", [])
+        self.assertEqual(len(affs), 2)
+        self.assertEqual(affs[0]["val"], "PLUR")
 
-def test_dsl_rule_compiles_and_runs_deterministically() -> None:
-    definition = parse_dsl(VALID_SOURCE)
-    first = simulate(definition.instantiate(seed=24), definition.compile_plan(), 10_000)
-    second = simulate(definition.instantiate(seed=24), definition.compile_plan(), 10_000)
-    assert first.final_state.state_id == second.final_state.state_id
-    assert first.applied_rule_ids == ("p-to-f",)
-    assert first.final_state.sim_time == 10_000
+    def test_conflict_warning(self):
+        dup = SAMPLE + """
+LANGUAGE Proto-B {
+    EVOLUTION {
+        SOUND_CHANGE { TARGET: p REPLACEMENT: h LEFT: "" RIGHT: _i PROB: 0.3 ACTIVE: 0-100 }
+    }
+}
+"""
+        spec = load_program(dup)
+        self.assertTrue(any("冲突" in w for w in spec.warnings),
+                        f"应检出规则冲突，实际 warnings={spec.warnings}")
 
+    def test_syntax_error(self):
+        with self.assertRaises(DSLSyntaxError):
+            parse_dsl('LANGUAGE X { PHONOLOGY { STRESS: "a\nb } }')
 
-def test_unknown_rule_phoneme_fails_static_type_check() -> None:
-    bad_source = VALID_SOURCE.replace("p -> f / _ i", "p -> g / _ i")
-    with pytest.raises(BabelDSLError, match="E_RULE_TYPE"):
-        parse_dsl(bad_source)
+    def test_hash_boundary_value(self):
+        """`#` 作为值时是词界符号；独占一行的 `#` 才是注释。"""
+        toks = tokenize("# 注释：中文标点也不再报错\nRIGHT: #\n")
+        self.assertEqual([t for t in toks if t[0] == "SYM" and t[1] == "#"],
+                         [("SYM", "#", 2)])
+        spec = load_program(
+            'LANGUAGE X { EVOLUTION { SOUND_CHANGE { TARGET: p REPLACEMENT: f '
+            'LEFT: "" RIGHT: # PROB: 0.5 ACTIVE: 0-100 } } }')
+        self.assertEqual(spec.errors, [])
+        self.assertEqual(spec.sound_changes[0].right, "#")
 
+    def test_line_comment_full_width_punct(self):
+        spec = load_program("# 示例：中文注释，含全角标点；\n"
+                            "LANGUAGE X { PHONOLOGY { TONE: false } }")
+        self.assertEqual(spec.errors, [])
 
-def test_invalid_probability_has_source_line_diagnostic() -> None:
-    bad_source = VALID_SOURCE.replace("PROBABILITY 1/2", "PROBABILITY 3/2")
-    with pytest.raises(BabelDSLError, match=r"line 19: E_PROBABILITY"):
-        parse_dsl(bad_source)
-
-
-def test_unknown_field_and_duplicate_block_fail_closed() -> None:
-    with pytest.raises(BabelDSLError, match="E_UNKNOWN_FIELD"):
-        parse_dsl(
-            VALID_SOURCE.replace("ORDER: SOV", "ORDER: SOV" + chr(10) + "  FREE_TEXT: ignored")
-        )
-    with pytest.raises(BabelDSLError, match="E_DUPLICATE"):
-        parse_dsl(
-            VALID_SOURCE.replace("MORPHOLOGY {", "MORPHOLOGY {", 1).replace(
-                "SYNTAX {",
-                "MORPHOLOGY {"
-                + chr(10)
-                + "  TYPE: ANALYTIC"
-                + chr(10)
-                + "}"
-                + chr(10)
-                + "SYNTAX {",
-                1,
-            )
-        )
-
-
-def test_unsupported_inventory_and_missing_required_blocks_fail() -> None:
-    with pytest.raises(BabelDSLError, match="E_INVENTORY"):
-        parse_dsl(VALID_SOURCE.replace("p t k f m n s", "p t k f m n g"))
-    with pytest.raises(BabelDSLError, match="missing SYNTAX block"):
-        parse_dsl(
-            VALID_SOURCE.replace(
-                "SYNTAX {" + chr(10) + "  ORDER: SOV" + chr(10) + "}" + chr(10),
-                "",
-            )
-        )
+    def test_unknown_key_warns(self):
+        spec = load_program("LANGUAGE X { PHONOLOGY { FOO: bar } }")
+        self.assertTrue(any("未知键" in w for w in spec.warnings))
 
 
-def test_repository_sample_dsl_is_parseable_and_executable() -> None:
-    from pathlib import Path
-
-    sample = Path(__file__).parents[1] / "examples" / "proto_a.babel"
-    definition = parse_dsl(sample.read_text(encoding="utf-8"))
-    result = simulate(definition.instantiate(seed=7), definition.compile_plan(), 5_000)
-    assert result.final_state.name == "Proto-A"
-    assert result.final_state.sim_time == 5_000
+if __name__ == "__main__":
+    unittest.main()

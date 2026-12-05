@@ -1,0 +1,19 @@
+{
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "findings": 0,
+    "stats": {
+      "etymon_traced": "20/20",
+      "languages": 3,
+      "alive_languages": 2,
+      "events": 4248,
+      "concepts": 514,
+      "lexemes": 1886,
+      "word_forms": 5441,
+      "years_simulated": 20000
+    },
+    "ok": true
+  },
+  "findings": []
+}

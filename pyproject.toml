@@ -4,19 +4,24 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "project-babel"
-version = "0.1.0a1"
-description = "A deterministic formal language evolution engine"
+version = "0.1.0"
+description = "Autonomous, deterministic formal language evolution engine (LLM-free)"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "All rights reserved pending license decision" }
+license = { text = "MIT" }
 authors = [{ name = "PROJECT BABEL contributors" }]
+keywords = ["linguistics", "conlang", "simulation", "deterministic", "language-evolution"]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.10"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+babel = "babel.cli:main"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["babel*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

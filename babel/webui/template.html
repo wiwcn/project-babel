@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>巴别印刷所 · PROJECT BABEL 语言档案</title>
+<style>
+:root{
+  --bg:#151209; --bg2:#1c1710; --panel:#221b11; --panel2:#282013;
+  --ink:#ece2c8; --ink-dim:#a8987a; --ink-faint:#7d7057;
+  --line:#3b311f; --line-soft:#2c2517;
+  --gold:#c9a35c; --gold-hi:#e6c87f; --cinnabar:#b5492f; --jade:#528075;
+  --serif:Georgia,"Times New Roman","Songti SC","STSong",SimSun,serif;
+  --sans:"Avenir Next","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --shadow:0 18px 50px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;
+  background:
+    radial-gradient(1100px 520px at 88% -8%, rgba(201,163,92,.10), transparent 60%),
+    radial-gradient(900px 500px at -8% 108%, rgba(82,128,117,.07), transparent 60%),
+    var(--bg);
+  min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:repeating-linear-gradient(0deg,rgba(236,226,200,.022) 0 1px,transparent 1px 3px);
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:var(--ink)}
+.mono{font-family:var(--mono)}
+
+.app{position:relative;z-index:1;display:grid;grid-template-columns:268px 1fr;min-height:100vh}
+
+/* ---------- 侧栏 ---------- */
+.side{
+  border-right:1px solid var(--line);padding:26px 20px 20px;
+  display:flex;flex-direction:column;gap:18px;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:linear-gradient(180deg,rgba(28,23,16,.92),rgba(21,18,9,.96));
+}
+.brand{display:flex;gap:13px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line-soft)}
+.seal{
+  width:46px;height:46px;flex:0 0 46px;border:1px solid var(--gold);border-radius:50%;
+  display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:19px;color:var(--gold);
+  background:radial-gradient(circle at 32% 28%, #2c2210, #191407);box-shadow:2px 2px 0 rgba(201,163,92,.28);
+}
+.bt{font-family:var(--serif);font-size:19px;letter-spacing:.06em;color:var(--gold-hi)}
+.bs{font-size:11px;letter-spacing:.14em;color:var(--ink-faint);text-transform:uppercase;margin-top:2px}
+.sidemeta{font-size:12.5px;color:var(--ink-dim);display:grid;grid-template-columns:auto 1fr;gap:3px 10px}
+.sidemeta dt{color:var(--ink-faint)}.sidemeta dd{margin:0;font-family:var(--mono);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.nav button{
+  display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border:1px solid transparent;border-radius:10px;
+  color:var(--ink-dim);transition:all .16s ease;font-size:14.5px;letter-spacing:.02em;
+}
+.nav button .no{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);letter-spacing:.08em}
+.nav button:hover{color:var(--ink);background:rgba(201,163,92,.06);transform:translateX(2px)}
+.nav button[aria-current="page"]{color:var(--gold-hi);border-color:var(--line);background:linear-gradient(90deg,rgba(201,163,92,.13),rgba(201,163,92,.03))}
+.nav button[aria-current="page"] .no{color:var(--gold)}
+.sidefoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--ink-faint);display:flex;flex-direction:column;gap:5px}
+.sidefoot .ok{color:var(--jade);font-weight:700}
+.sidefoot .warn{color:var(--cinnabar)}
+
+/* ---------- 主区 ---------- */
+.main{padding:26px 34px 60px;min-width:0}
+.topbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.langtabs{display:flex;gap:8px;flex-wrap:wrap}
+.langtab{
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;display:flex;gap:8px;align-items:center;
+  color:var(--ink-dim);background:rgba(28,23,16,.7);transition:all .15s ease;
+}
+.langtab:hover{border-color:var(--gold);color:var(--ink);transform:translateY(-1px)}
+.langtab[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1c1508;font-weight:700}
+.langtab .dot{width:7px;height:7px;border-radius:50%;background:var(--jade)}
+.langtab.dead .dot{background:var(--cinnabar)}
+.searchbox{margin-left:auto;position:relative}
+.searchbox input{
+  width:min(360px,72vw);padding:10px 14px 10px 36px;border:1px solid var(--line);border-radius:10px;
+  background:rgba(28,23,16,.85);
+}
+.searchbox input::placeholder{color:var(--ink-faint)}
+.searchbox input:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.searchbox svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.5}
+.hint{color:var(--ink-faint);font-size:12.5px;margin:8px 2px 12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px;min-height:30px}
+.filters .lab{color:var(--ink-faint);font-size:12.5px;margin-right:2px}
+.chip{
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink-dim);
+  background:rgba(28,23,16,.6);transition:all .13s ease;
+}
+.chip:hover{border-color:var(--gold);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1c1508;font-weight:700}
+.chip.deadchip[aria-pressed="true"]{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+.count{color:var(--ink-faint);font-size:12px;margin-left:auto;font-family:var(--mono)}
+
+/* ---------- 词表 ---------- */
+.wordlist{border-top:1px solid var(--line);animation:fadeup .3s ease both}
+.wordrow{
+  display:grid;grid-template-columns:minmax(130px,1.2fr) 92px 1.6fr auto;gap:14px;align-items:center;
+  padding:12px 10px;border-bottom:1px solid var(--line-soft);cursor:pointer;transition:all .13s ease;position:relative;
+}
+.wordrow::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .13s ease}
+.wordrow:hover{background:rgba(201,163,92,.06);padding-left:16px}
+.wordrow:hover::before{background:var(--gold)}
+.wordrow .form{font-size:18px;color:var(--gold-hi)}
+.wordrow .pos{font-size:10.5px;letter-spacing:.1em;color:var(--jade);font-weight:700}
+.wordrow .gloss{color:var(--ink-dim);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wordrow .gloss em{font-style:normal;color:var(--ink-faint);font-size:12px;margin-left:6px}
+.wordrow .status{font-size:11.5px;color:var(--cinnabar);white-space:nowrap}
+.wordrow.dead .form{color:var(--ink-faint);text-decoration:line-through;text-decoration-color:rgba(181,73,47,.6)}
+.empty{padding:52px 12px;color:var(--ink-faint);text-align:center;font-family:var(--serif);font-size:17px;letter-spacing:.06em}
+
+/* ---------- 句子 ---------- */
+.sentgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:16px}
+.sentcard{
+  border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;
+  background:linear-gradient(180deg,rgba(34,27,17,.85),rgba(24,19,11,.9));animation:fadeup .32s ease both;
+}
+.badge{font-size:10.5px;letter-spacing:.07em;border:1px solid var(--gold);border-radius:999px;padding:2px 9px;color:var(--gold)}
+.badge.era{background:var(--gold);color:#1c1508;font-weight:700}
+.badge.kind{color:var(--jade);border-color:var(--jade)}
+.sentcard .year{margin-left:auto;color:var(--ink-faint);font-size:11.5px;font-family:var(--mono)}
+.sentcard .text{font-size:19px;line-height:1.55;word-break:break-word;color:var(--ink)}
+.sentcard .zh{font-size:13px;color:var(--gold-hi);opacity:.9}
+.sentcard .gloss{color:var(--ink-faint);font-size:12px;word-break:break-word}
+.tokenbtn{color:var(--jade);font-size:12.5px;padding:0;text-align:left;align-self:flex-start;letter-spacing:.04em}
+.tokenbtn:hover{color:var(--gold-hi)}
+.tokens{display:flex;flex-wrap:wrap;gap:6px;border-top:1px dashed var(--line);padding-top:10px}
+.tok{border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:rgba(28,23,16,.8);display:flex;flex-direction:column;gap:1px;min-width:54px}
+.tok b{font-family:var(--mono);font-size:13.5px;font-weight:600;color:var(--gold-hi)}
+.tok small{color:var(--ink-dim);font-size:10.5px;max-width:200px}
+.tok .cats{color:var(--jade);font-size:9.5px;letter-spacing:.03em}
+
+/* ---------- 语法 ---------- */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+.card{
+  border:1px solid var(--line);border-radius:16px;padding:20px;
+  background:linear-gradient(180deg,rgba(34,27,17,.85),rgba(24,19,11,.92));animation:fadeup .32s ease both;
+}
+.card h3{margin:0 0 14px;font-size:13px;letter-spacing:.14em;color:var(--gold);border-bottom:1px solid var(--line-soft);padding-bottom:9px;font-family:var(--serif);font-size:15px;letter-spacing:.1em}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:7px 12px;font-size:13.5px}
+.kv dt{color:var(--ink-faint)} .kv dd{margin:0;color:var(--ink)}
+.phonelist{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ph{border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:13.5px;background:rgba(28,23,16,.8);color:var(--ink)}
+.ph.vow{color:var(--gold-hi);border-color:rgba(201,163,92,.4)}
+.afftbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
+.afftbl td,.afftbl th{border-bottom:1px solid var(--line-soft);padding:5px 6px;text-align:left;vertical-align:top}
+.afftbl th{color:var(--ink-faint);font-weight:600;letter-spacing:.05em}
+.afftbl td:first-child{font-family:var(--mono);color:var(--ink-dim);white-space:nowrap}
+.afftbl td:nth-child(2){font-family:var(--mono);color:var(--gold-hi)}
+.tree{list-style:none;margin:0;padding:0;font-size:13.5px}
+.tree li{padding:7px 0 7px 22px;position:relative;border-bottom:1px dashed var(--line-soft)}
+.tree li::before{content:"";position:absolute;left:6px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--jade)}
+.tree li.dead::before{background:var(--cinnabar)}
+.tree .meta{color:var(--ink-faint);font-size:11.5px;margin-left:8px;font-family:var(--mono)}
+
+/* ---------- 工具（造句 / 生成） ---------- */
+.panel{border:1px solid var(--line);border-radius:16px;padding:22px;background:linear-gradient(180deg,rgba(34,27,17,.9),rgba(24,19,11,.95));animation:fadeup .3s ease both}
+.panel h3{margin:0 0 4px;font-family:var(--serif);font-size:20px;color:var(--gold-hi);letter-spacing:.04em}
+.panel .lede{color:var(--ink-dim);font-size:13px;margin:0 0 18px}
+.formrow{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11.5px;color:var(--ink-faint);letter-spacing:.08em}
+.field select,.field input{
+  border:1px solid var(--line);border-radius:10px;background:rgba(21,18,9,.9);padding:9px 12px;min-width:170px;color:var(--ink);
+}
+.field select:focus,.field input:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.toggles{display:flex;gap:10px;flex-wrap:wrap}
+.tgl{border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:13px;color:var(--ink-dim);display:flex;gap:8px;align-items:center;transition:all .13s}
+.tgl[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-hi);background:rgba(201,163,92,.1)}
+.tgl.off{opacity:.38;cursor:not-allowed}
+.btn{
+  border:1px solid var(--gold);border-radius:10px;padding:10px 22px;background:linear-gradient(180deg,#d9b676,#b28a44);
+  color:#1c1508;font-weight:700;letter-spacing:.06em;transition:all .14s ease;font-size:14px;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(201,163,92,.25)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:transparent;color:var(--gold);font-weight:400}
+.btn.ghost:hover{background:rgba(201,163,92,.1)}
+.genout{margin-top:20px;border-top:1px solid var(--line-soft);padding-top:18px;display:none}
+.genout.show{display:block;animation:fadeup .3s ease both}
+.genout .statline{font-family:var(--mono);font-size:12px;color:var(--ink-dim);margin-bottom:12px}
+
+/* ---------- 抽屉 ---------- */
+.scrim{position:fixed;inset:0;background:rgba(8,6,3,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:40}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;height:100%;width:min(480px,94vw);z-index:50;overflow-y:auto;
+  background:linear-gradient(180deg,#241d11,#181207);border-left:1px solid var(--line);box-shadow:var(--shadow);
+  transform:translateX(103%);transition:transform .24s cubic-bezier(.32,.72,.28,1);padding:28px 28px 64px;
+}
+.drawer.open{transform:translateX(0)}
+.drawer .close{position:sticky;top:0;float:right;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);color:var(--ink-dim);font-size:18px;background:rgba(28,23,16,.9)}
+.drawer .close:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+.drawer h2{margin:0 0 4px;font-size:30px;word-break:break-word;color:var(--gold-hi)}
+.drawer .sub{color:var(--ink-dim);margin-bottom:16px;font-size:13.5px}
+.drawer h4{font-size:11px;letter-spacing:.14em;color:var(--jade);margin:24px 0 8px;border-top:1px solid var(--line-soft);padding-top:14px}
+.drawer p{margin:6px 0;font-size:13.5px;color:var(--ink-dim)}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line-soft);font-size:13.5px}
+.timeline .yr{color:var(--ink-faint);font-family:var(--mono);font-size:11.5px}
+.timeline .frm{font-family:var(--mono);color:var(--gold-hi)}
+.kin{display:flex;flex-wrap:wrap;gap:6px}
+.kin .k{border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:12.5px;color:var(--ink-dim);background:rgba(28,23,16,.7)}
+.kin .k b{font-family:var(--mono);color:var(--gold-hi);font-weight:600}
+.kin .k.current{border-color:var(--gold);background:rgba(201,163,92,.12);color:var(--ink)}
+
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line-soft);color:var(--ink-faint);font-size:11.5px;display:flex;gap:16px;flex-wrap:wrap}
+footer b{color:var(--ink-dim)}
+footer .ok{color:var(--jade);font-weight:700}
+
+@keyframes fadeup{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:relative;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);gap:12px}
+  .brand{padding-bottom:0;border-bottom:0}
+  .sidemeta,.sidefoot{display:none}
+  .nav{flex-direction:row;flex-wrap:wrap}
+  .nav button{padding:7px 10px}
+  .main{padding:20px 16px 48px}
+  .wordrow{grid-template-columns:1fr auto;grid-template-rows:auto auto}
+  .wordrow .gloss{grid-column:1/3}
+  .searchbox{margin-left:0;width:100%}.searchbox input{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="seal">巴</div>
+      <div>
+        <div class="bt">巴别印刷所</div>
+        <div class="bs">Project Babel · 语言演化引擎</div>
+      </div>
+    </div>
+    <dl class="sidemeta" id="sidemeta"></dl>
+    <nav class="nav" id="nav" aria-label="视图">
+      <button data-view="words" aria-current="page"><span class="no">01</span>词汇档案</button>
+      <button data-view="sentences"><span class="no">02</span>句料与翻译</button>
+      <button data-view="grammar"><span class="no">03</span>语法与谱系</button>
+      <button data-view="maker"><span class="no">04</span>造句工坊</button>
+      <button data-view="generator"><span class="no">05</span>生成一门语言</button>
+    </nav>
+    <div class="sidefoot" id="sidefoot"></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="langtabs" id="langtabs" aria-label="语言选择"></div>
+      <div class="searchbox" id="searchwrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="搜索形式 / 中文词义 / 英文词义 / 词源…" aria-label="搜索词汇">
+      </div>
+    </header>
+    <p class="hint" id="hint"></p>
+    <div class="filters" id="filters"></div>
+    <section id="view" aria-live="polite"></section>
+    <footer id="footer"></footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="词条详情" aria-hidden="true"></aside>
+
+<script id="babel-data" type="application/json">__BABEL_DATA_JSON__</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("babel-data").textContent);
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const GLOSS = DATA.glossary || {};
+const ZH_SUFFIX = {"-er":"者","-place":"之地","-ing":"（动作）","-ness":"性"};
+const ZH_PREFIX = {"cause-":"使","little-":"小","big-":"大"};
+function zhOf(g){
+  g = String(g || "").trim();
+  if(!g) return "";
+  if(Object.prototype.hasOwnProperty.call(GLOSS, g)) return GLOSS[g];
+  for(const suf in ZH_SUFFIX) if(g.endsWith(suf) && g.length > suf.length) return zhOf(g.slice(0, -suf.length)) + ZH_SUFFIX[suf];
+  for(const pre in ZH_PREFIX) if(g.startsWith(pre) && g.length > pre.length) return ZH_PREFIX[pre] + zhOf(g.slice(pre.length));
+  return g;
+}
+
+const state = { lang:0, view:"words", q:"", pos:"ALL", status:"ALL", era:"ALL", kind:"ALL",
+  openToks:new Set(), maker:{s:"",v:"",o:"",neg:false,q:false}, made:null, genSeed:"", genYears:5000 };
+const LANG = () => DATA.languages[state.lang];
+const KIND_LABEL = {declarative:"陈述",interrogative:"疑问",negative:"否定",imperative:"祈使",wh_question:"特殊疑问",compound:"复合",narrative:"叙事",dialogue:"对话",law:"法律",poetry:"诗歌",record:"编年"};
+const ERA_LABEL = {proto:"原始期",ancient:"古代",middle:"中期",modern:"现代"};
+const VIEW_LABEL = {words:"词汇档案",sentences:"句料与翻译",grammar:"语法与谱系",maker:"造句工坊",generator:"生成一门语言"};
+
+function init(){
+  $("#sidemeta").innerHTML = `
+    <dt>世界</dt><dd>${esc(DATA.meta.world_name)}</dd>
+    <dt>种子</dt><dd>${esc(DATA.meta.seed)}</dd>
+    <dt>模拟时长</dt><dd>${Number(DATA.meta.years).toLocaleString()} 年</dd>
+    <dt>语言 / 方言</dt><dd>${DATA.languages.length} 种</dd>`;
+  renderLangTabs(); renderFooter(); bind(); render();
+}
+function bind(){
+  $("#nav").addEventListener("click", e => {
+    const b = e.target.closest("[data-view]"); if(!b) return;
+    state.view = b.dataset.view; state.openToks.clear();
+    $$("#nav button").forEach(x => x.setAttribute("aria-current", x===b ? "page" : "false"));
+    render();
+  });
+  $("#langtabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-lang]"); if(!b) return;
+    state.lang = +b.dataset.lang; state.openToks.clear(); state.made = null;
+    renderLangTabs(); render();
+  });
+  $("#search").addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); if(state.view==="words") render(); });
+  $("#filters").addEventListener("click", e => {
+    const b = e.target.closest("[data-set]"); if(!b) return;
+    const [key,val] = b.dataset.set.split("=");
+    state[key] = val; render();
+  });
+  $("#scrim").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", e => { if(e.key === "Escape") closeDrawer(); });
+  $("#view").addEventListener("click", e => {
+    const wb = e.target.closest(".wordrow"); if(wb){ openWord(wb.dataset.lid); return; }
+    const tb = e.target.closest("[data-tok]"); if(tb){
+      const i = tb.dataset.tok;
+      state.openToks.has(i) ? state.openToks.delete(i) : state.openToks.add(i);
+      if(state.view === "sentences") renderSentences(); else paintMade();
+    }
+  });
+}
+function renderLangTabs(){
+  $("#langtabs").innerHTML = DATA.languages.map((l,i) =>
+    `<button class="langtab ${l.died?"dead":""}" data-lang="${i}" aria-pressed="${i===state.lang}">
+       <span class="dot"></span>${esc(l.name)}${l.died?"（亡）":""}
+     </button>`).join("");
+}
+function renderFooter(){
+  const v = DATA.verification || {}, rt = DATA.roundtrip || {}, s = v.stats || {};
+  $("#footer").innerHTML = `
+    <span>事件 <b>${(s.events||0).toLocaleString()}</b></span>
+    <span>词条 <b>${(s.lexemes||0).toLocaleString()}</b></span>
+    <span>词形 <b>${(s.word_forms||0).toLocaleString()}</b></span>
+    <span>语料回读 <b>${rt.ok ?? "—"}/${(rt.ok||0)+(rt.fail||0)}</b></span>
+    <span class="ok">${v.ok ? "✓ 验证通过（0 error / 0 warning）" : "验证状态见 verification.json"}</span>
+    <span style="margin-left:auto">确定性引擎生成 · 单一子决定全部历史 · 无外部依赖</span>`;
+  $("#sidefoot").innerHTML = `
+    <span>${v.ok ? '<span class="ok">✓ 内核自检通过</span>' : '<span class="warn">验证状态见 verification.json</span>'}</span>
+    <span>词形史 / 义项史 / 跨语言同概念词均可溯源至事件哈希链</span>`;
+}
+
+/* ---------------- 过滤与渲染 ---------------- */
+function renderFilters(){
+  const f = $("#filters");
+  if(state.view === "words"){
+    const poses = [...new Set(LANG().words.map(w => w.pos))].sort();
+    f.innerHTML =
+      `<span class="lab">词性</span>` +
+      ["ALL",...poses].map(p => `<button class="chip" data-set="pos=${p}" aria-pressed="${state.pos===p}">${p==="ALL"?"全部":esc(p)}</button>`).join("") +
+      `<span class="lab" style="margin-left:10px">状态</span>` +
+      ["ALL","ALIVE","DEAD"].map(s => `<button class="chip ${s==="DEAD"?"deadchip":""}" data-set="status=${s}" aria-pressed="${state.status===s}">${{ALL:"全部",ALIVE:"存活",DEAD:"消亡"}[s]}</button>`).join("");
+  } else if(state.view === "sentences"){
+    const eras = [...new Set(LANG().sentences.map(s => s.era))].sort();
+    const kinds = [...new Set(LANG().sentences.map(s => s.kind))].sort();
+    f.innerHTML =
+      `<span class="lab">时代</span>` +
+      ["ALL",...eras].map(e => `<button class="chip" data-set="era=${e}" aria-pressed="${state.era===e}">${e==="ALL"?"全部":ERA_LABEL[e]||esc(e)}</button>`).join("") +
+      `<span class="lab" style="margin-left:10px">句类</span>` +
+      ["ALL",...kinds].map(k => `<button class="chip" data-set="kind=${k}" aria-pressed="${state.kind===k}">${k==="ALL"?"全部":KIND_LABEL[k]||esc(k)}</button>`).join("");
+  } else f.innerHTML = "";
+}
+function filteredWords(){
+  const q = state.q;
+  return LANG().words.filter(w => {
+    if(state.pos !== "ALL" && w.pos !== state.pos) return false;
+    if(state.status === "ALIVE" && w.died != null) return false;
+    if(state.status === "DEAD" && w.died == null) return false;
+    if(!q) return true;
+    return (w.form+" "+(w.concept||"")+" "+(w.concept_zh||"")+" "+zhOf(w.concept)+" "+(w.etymon||"")+" "+(w.source_lang||"")).toLowerCase().includes(q);
+  });
+}
+function filteredSentences(){
+  return LANG().sentences.filter(s =>
+    (state.era==="ALL"||s.era===state.era) && (state.kind==="ALL"||s.kind===state.kind));
+}
+function render(){
+  renderFilters();
+  $("#searchwrap").style.visibility = state.view === "words" ? "visible" : "hidden";
+  const l = LANG();
+  $("#hint").textContent = `${l.name} · ${VIEW_LABEL[state.view]}`;
+  if(state.view === "words") renderWords();
+  else if(state.view === "sentences") renderSentences();
+  else if(state.view === "grammar") renderGrammar();
+  else if(state.view === "maker") renderMaker();
+  else renderGenerator();
+}
+function mountCount(txt){ $("#filters").insertAdjacentHTML("beforeend", `<span class="count">${txt}</span>`); }
+
+function renderWords(){
+  const rows = filteredWords();
+  mountCount(`显示 ${rows.length.toLocaleString()} / ${LANG().words.length.toLocaleString()}`);
+  if(!rows.length){ $("#view").innerHTML = `<div class="empty">没有匹配的词条</div>`; return; }
+  $("#view").innerHTML = `<div class="wordlist">` + rows.slice(0,500).map(w => `
+    <div class="wordrow ${w.died!=null?"dead":""}" role="button" tabindex="0" data-lid="${esc(w.lid)}" aria-label="${esc(w.form)} ${esc(w.concept)}">
+      <span class="form mono">${esc(w.form)}</span>
+      <span class="pos">${esc(w.pos)}</span>
+      <span class="gloss">${esc(w.concept||"")} · ${esc(w.concept_zh||zhOf(w.concept))}${w.etymon?`<em>${esc(w.etymon)}</em>`:""}</span>
+      <span class="status">${w.died!=null?"消亡 "+w.died:""}</span>
+    </div>`).join("") + `</div>` +
+    (rows.length>500?`<p class="hint">仅显示前 500 条，请用搜索缩小范围。</p>`:"");
+  $$("#view .wordrow").forEach(el => el.addEventListener("keydown",
+    e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); openWord(el.dataset.lid); } }));
+}
+
+function tokChips(toks){
+  return (toks||[]).map(t => `<span class="tok"><b>${esc(t.text)}</b><small>${esc(t.g || t.gloss||"")}
+    ${t.cats&&Object.keys(t.cats).length?`<span class="cats">${esc(Object.entries(t.cats).map(([k,v])=>k+"="+v).join(" "))}</span>`:""}
+  </small></span>`).join("");
+}
+function sentCard(s, i, extraCls){
+  const open = state.openToks.has(i);
+  return `<article class="sentcard ${extraCls||""}" style="animation-delay:${Math.min(i*40,320)}ms">
+    <div class="top">
+      <span class="badge kind">${KIND_LABEL[s.kind]||esc(s.kind)}</span>
+      <span class="badge era">${ERA_LABEL[s.era]||esc(s.era)}</span>
+      <span class="year">约 ${Number(s.year||0).toLocaleString()} 年</span>
+    </div>
+    <div class="text mono">${esc(s.text)}</div>
+    <div class="zh">${esc(s.zh || (s.tokens||[]).map(t=>zhOf(t.g||t.gloss)).join(""))}</div>
+    <div class="gloss mono">${esc(s.gloss)}</div>
+    <button class="tokenbtn" data-tok="${i}">${open?"收起逐词对照 ▲":"逐词对照 ▼"}</button>
+    ${open?`<div class="tokens">${tokChips(s.tokens)}</div>`:""}
+  </article>`;
+}
+function renderSentences(){
+  const rows = filteredSentences();
+  mountCount(`显示 ${rows.length} / ${LANG().sentences.length}`);
+  if(!rows.length){ $("#view").innerHTML = `<div class="empty">该语言没有语料记录</div>`; return; }
+  $("#view").innerHTML = `<div class="sentgrid">` + rows.map((s,i) => sentCard(s,i)).join("") + `</div>`;
+}
+
+function renderGrammar(){
+  const l = LANG();
+  const byKind = {};
+  Object.entries(l.phonemes).forEach(([p,ph]) => { (byKind[ph.kind] ||= []).push(p); });
+  const aff = l.affixes.map(a => `<tr><td>${esc(a.key)}</td><td>${esc(a.form)}</td><td>${esc(a.gloss||"")}</td></tr>`).join("");
+  $("#view").innerHTML = `<div class="grid2">
+    <section class="card"><h3>音系</h3>
+      <dl class="kv">
+        <dt>音节结构</dt><dd class="mono">${esc(l.syllable)}</dd>
+        <dt>重音</dt><dd>${esc(l.stress)}</dd>
+        <dt>音素数</dt><dd>${Object.keys(l.phonemes).length}</dd>
+      </dl>
+      <div class="phonelist">
+        ${Object.entries(byKind).sort().map(([k,ps]) => ps.sort().map(p=>`<span class="ph mono ${k.includes("vowel")||k.includes("元")?"vow":""}" title="${esc(k)}">${esc(p)}</span>`).join("")).join("")}
+      </div>
+    </section>
+    <section class="card"><h3>形态</h3>
+      <dl class="kv">
+        <dt>类型</dt><dd>${esc(l.morph.type)}（融合度 ${esc(l.morph.fusion)}）</dd>
+        <dt>词缀方向</dt><dd>${esc(l.morph.order)}</dd>
+        <dt>槽位</dt><dd class="mono">${Object.entries(l.morph.slot_order).map(([k,v])=>esc(k)+": "+esc(v.join("→"))).join("；")}</dd>
+      </dl>
+      <table class="afftbl"><thead><tr><th>范畴</th><th>形式</th><th>注记</th></tr></thead><tbody>${aff}</tbody></table>
+    </section>
+    <section class="card"><h3>句法</h3>
+      <dl class="kv">
+        <dt>基本语序</dt><dd class="mono">${esc(l.syntax.order)}</dd>
+        <dt>附置词</dt><dd>${esc(l.syntax.adposition)}</dd>
+        <dt>形-名</dt><dd>${esc(l.syntax.adj_noun)}</dd>
+        <dt>领属-名</dt><dd>${esc(l.syntax.gen_noun)}</dd>
+        <dt>疑问</dt><dd>${esc(l.syntax.question)}</dd>
+        <dt>否定</dt><dd>${esc(l.syntax.negation)}</dd>
+        <dt>语序固定</dt><dd>${l.syntax.fixed_order?"是":"否"}</dd>
+      </dl>
+    </section>
+    <section class="card"><h3>谱系与统计</h3>
+      <ul class="tree">
+        ${DATA.languages.map(x=>`<li class="${x.died?"dead":""}">${esc(x.name)}<span class="meta">${esc(x.level)} · ${x.born}–${x.died??"今"} · 创新 ${x.innovations??0}</span></li>`).join("")}
+      </ul>
+      <dl class="kv" style="margin-top:12px">
+        <dt>词条</dt><dd>${l.words.length.toLocaleString()}（存活 ${l.words.filter(w=>w.died==null).length.toLocaleString()}）</dd>
+        <dt>义项</dt><dd>${l.words.reduce((n,w)=>n+(w.senses?.length||0),0).toLocaleString()}</dd>
+        <dt>历史词形</dt><dd>${l.words.reduce((n,w)=>n+(w.forms?.length||0),0).toLocaleString()}</dd>
+      </dl>
+    </section>
+  </div>`;
+}
+
+/* ---------------- 造句工坊 ---------------- */
+function lexByPos(pos){ return LANG().words.filter(w => w.pos === pos); }
+function renderMaker(){
+  const l = LANG();
+  const ns = lexByPos("NOUN"), vs = lexByPos("VERB");
+  const hasNeg = l.affixes.some(a => (a.key||"").toLowerCase().includes("neg")) || !!(l.syntax.negation && l.syntax.negation !== "none");
+  const hasQ = l.affixes.some(a => (a.key||"").toLowerCase().includes("q")) || !!(l.syntax.question && l.syntax.question !== "none" && l.syntax.question !== "intonation");
+  const opt = arr => arr.map(w => `<option value="${esc(w.lid)}">${esc(w.form)} · ${esc(w.concept_zh||zhOf(w.concept))}</option>`).join("");
+  const m = state.maker;
+  $("#view").innerHTML = `<div class="panel">
+    <h3>造句工坊</h3>
+    <p class="lede">以 ${esc(l.name)} 的词汇与句法（基本语序 ${esc(l.syntax.order)}）实时组句，附逐词对照与中文直译。</p>
+    <div class="formrow">
+      <div class="field"><label>主语（名词）</label><select id="mk-s"><option value="">选择…</option>${opt(ns)}</select></div>
+      <div class="field"><label>谓语（动词）</label><select id="mk-v"><option value="">选择…</option>${opt(vs)}</select></div>
+      <div class="field"><label>宾语（可空）</label><select id="mk-o"><option value="">（无宾语）</option>${opt(ns)}</select></div>
+    </div>
+    <div class="formrow">
+      <div class="toggles">
+        <button class="tgl ${m.neg?"":""} ${hasNeg?"":"off"}" id="mk-neg" aria-pressed="${m.neg}" ${hasNeg?"":"disabled"}>否定 ${hasNeg?"":"（本语言无否定助词）"}</button>
+        <button class="tgl ${m.q?"":""} ${hasQ?"":"off"}" id="mk-q" aria-pressed="${m.q}" ${hasQ?"":"disabled"}>疑问 ${hasQ?"":"（本语言无疑问助词）"}</button>
+      </div>
+      <button class="btn" id="mk-go">造一句</button>
+      <button class="btn ghost" id="mk-rand">随机造一句</button>
+    </div>
+    <div id="mk-out"></div>
+  </div>`;
+  if(m.s) $("#mk-s").value = m.s;
+  if(m.v) $("#mk-v").value = m.v;
+  if(m.o) $("#mk-o").value = m.o;
+  const sel = () => { m.s=$("#mk-s").value; m.v=$("#mk-v").value; m.o=$("#mk-o").value; };
+  ["mk-s","mk-v","mk-o"].forEach(id => $("#"+id).addEventListener("change", () => { sel(); state.made=null; paintMade(); }));
+  $("#mk-neg").addEventListener("click", () => { if(!hasNeg) return; m.neg=!m.neg; $("#mk-neg").setAttribute("aria-pressed",m.neg); if(m.s&&m.v) state.made = makeSentence(m); paintMade(); });
+  $("#mk-q").addEventListener("click", () => { if(!hasQ) return; m.q=!m.q; $("#mk-q").setAttribute("aria-pressed",m.q); if(m.s&&m.v) state.made = makeSentence(m); paintMade(); });
+  $("#mk-go").addEventListener("click", () => { sel(); state.made = makeSentence(m); paintMade(); });
+  $("#mk-rand").addEventListener("click", () => {
+    const pickW = a => a[Math.floor(Math.random()*a.length)];
+    if(ns.length) $("#mk-s").value = pickW(ns).lid;
+    if(vs.length) $("#mk-v").value = pickW(vs).lid;
+    if(ns.length>1) $("#mk-o").value = pickW(ns.filter(w=>w.lid!==$("#mk-s").value)).lid;
+    sel(); state.made = makeSentence(m); paintMade();
+  });
+  paintMade();
+}
+function findLex(lid){ return LANG().words.find(w => w.lid === lid); }
+function makeSentence(m){
+  const l = LANG();
+  const s = findLex(m.s), v = findLex(m.v), o = m.o ? findLex(m.o) : null;
+  if(!s || !v) return null;
+  const aff = key => l.affixes.find(a => (a.key||"").toLowerCase().includes(key));
+  const parts = { S:{text:s.form,g:s.concept}, V:{text:v.form,g:v.concept} };
+  if(o) parts.O = {text:o.form,g:o.concept};
+  const seq = [];
+  for(const role of l.syntax.order){
+    if(role==="S"&&parts.S) seq.push(parts.S);
+    else if(role==="O"&&parts.O) seq.push(parts.O);
+    else if(role==="V"&&parts.V) seq.push(parts.V);
+  }
+  const negAff = aff("neg"), qAff = aff("q");
+  let toks = seq.map(p => ({text:p.text, gloss:`·`, g:p.g, cats:{}}));
+  const kind = m.neg && negAff ? "negative" : (m.q && qAff ? "interrogative" : "declarative");
+  if(m.neg && negAff){
+    const nt = {text:negAff.form, gloss:negAff.gloss||"NEG", g:negAff.gloss||"否定", cats:{pol:"neg"}};
+    const vi = toks.findIndex(t => t.g === parts.V.g);
+    if(l.syntax.negation && l.syntax.negation.startsWith("post")) toks.splice(vi+1,0,nt);
+    else toks.splice(vi<0?0:vi,0,nt);
+  }
+  if(m.q && qAff){
+    const qt = {text:qAff.form, gloss:qAff.gloss||"Q", g:qAff.gloss||"疑问", cats:{q:"yes"}};
+    if(l.syntax.question === "final-particle") toks.push(qt); else toks.unshift(qt);
+  }
+  return { kind, era:"modern", year:l.born||0, text:toks.map(t=>t.text).join(" "),
+    gloss:toks.map(t=>t.g).join(" "), zh:toks.map(t=>zhOf(t.g)).join(""),
+    tokens:toks };
+}
+function paintMade(){
+  const out = $("#mk-out");
+  if(!out) return;
+  if(!state.made){ out.innerHTML = ""; return; }
+  out.innerHTML = `<div class="genout show"><div class="sentgrid">${sentCard(state.made, "made")}</div></div>`;
+}
+
+/* ---------------- 生成一门语言 ---------------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hashSeed(str){let h=2166136261;for(const c of String(str)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function renderGenerator(){
+  if(!state.genSeed) state.genSeed = String(Math.floor(Math.random()*99999));
+  $("#view").innerHTML = `<div class="panel">
+    <h3>生成一门语言</h3>
+    <p class="lede">内置确定性迷你引擎：同一子必得同一语言。产出词汇、词形史、音系、形态与句法，可直接在左侧各视图中查看。完整考古级引擎请使用桌面端导出。</p>
+    <div class="formrow">
+      <div class="field"><label>种子（任意文本）</label><input id="gen-seed" value="${esc(state.genSeed)}"></div>
+      <div class="field"><label>演化年数</label>
+        <select id="gen-years">
+          <option value="2000" ${state.genYears===2000?"selected":""}>2,000 年</option>
+          <option value="5000" ${state.genYears===5000?"selected":""}>5,000 年</option>
+          <option value="10000" ${state.genYears===10000?"selected":""}>10,000 年</option>
+        </select></div>
+      <button class="btn" id="gen-go">✦ 生成语言</button>
+    </div>
+    <div class="genout" id="gen-out"></div>
+  </div>`;
+  $("#gen-go").addEventListener("click", () => {
+    state.genSeed = $("#gen-seed").value.trim() || "babel";
+    state.genYears = +$("#gen-years").value;
+    const lg = generateLanguage(state.genSeed, state.genYears);
+    DATA.languages.push(lg);
+    state.lang = DATA.languages.length - 1;
+    renderLangTabs();
+    $("#gen-out").classList.add("show");
+    $("#gen-out").innerHTML = `<p class="statline">已生成「${esc(lg.name)}」：${lg.words.length} 词条 · ${lg.sentences.length} 例句 · 音系 ${Object.keys(lg.phonemes).length} 音素 · 语序 ${esc(lg.syntax.order)} · 词形史 ${lg.words.reduce((n,w)=>n+(w.forms?.length||0),0)} 段</p>
+      <p class="lede">已加入语言列表，自动切换到「${esc(lg.name)}」。可切到 01 词汇档案 / 02 句料 查看完整详情。</p>`;
+    state.view = "words";
+    $$("#nav button").forEach(x => x.setAttribute("aria-current", x.dataset.view==="words" ? "page" : "false"));
+    render();
+  });
+}
+const GEN_NOUNS = ["water","fire","person","mother","father","child","dog","bird","fish","tree","stone","sun","moon","star","house","road","name","hand","eye","heart","mountain","river","seed","leaf","night","day","wind","rain"];
+const GEN_VERBS = ["eat","drink","see","hear","go","come","die","live","speak","know","love","fear","take","give","make","walk","run","sleep","think","want","find","carry","cut","burn","read","teach","follow"];
+const GEN_ADJS = ["big","small","good","bad","hot","cold","new","old","long","short","bright","dark","hard","soft","near","far"];
+function generateLanguage(seedStr, years){
+  const rng = mulberry32(hashSeed(String(seedStr)));
+  const pick = a => a[Math.floor(rng()*a.length)];
+  const chance = p => rng() < p;
+  const ON = ["p","t","k","b","d","g","m","n","ŋ","f","s","ʃ","h","v","z","l","r","j","w","θ","ð"];
+  const NU = ["i","e","a","o","u","ə"];
+  const syllTpls = ["CV","CVC","CVV","V","VC","CCV","CVVC"].filter(()=>chance(.55));
+  if(!syllTpls.length) syllTpls.push("CV");
+  const syl = () => { const t = pick(syllTpls); let s="";
+    for(const c of t){ if(c==="C") s += pick(ON); else if(c==="V") s += pick(NU); }
+    return s; };
+  const used = new Set();
+  const mkRoot = () => { let f="",tries=0; do{ f=""; const n=1+Math.floor(rng()*2); for(let i=0;i<n;i++) f+=syl(); tries++; }while(used.has(f)&&tries<30); used.add(f); return f; };
+  const pool = [];
+  const push = (pos, glosses) => glosses.forEach(g => pool.push({pos, gloss:g, cid:"g"+pool.length}));
+  push("NOUN", GEN_NOUNS); push("VERB", GEN_VERBS); push("ADJ", GEN_ADJS);
+  const lexemes = [], formsOf = {}, roots = [];
+  pool.forEach((p,i) => { const base = mkRoot(); p.base = base; roots.push(p);
+    lexemes.push({lid:"gl"+i, pos:p.pos, cid:p.cid, gloss:p.gloss, base}); });
+  const RULES = [["p","f"],["t","θ"],["k","x"],["b","v"],["d","ð"],["g","ɣ"],["s","h"],["a","ə"],["e","i"],["o","u"],["n","ŋ"],["ai","e"],["au","o"],["mb","m"],["nd","n"]];
+  const events = [];
+  for(let y=1; y<=years && events.length<6; y++) if(chance(0.0011)) events.push({y, from:pick(RULES)[0]+"|"+pick(RULES)[1]});
+  const evRules = events.map(e => e.from.split("|"));
+  const cutPts = [0, ...events.map(e=>e.y), years];
+  const applyTo = (base, uptoIdx) => evRules.slice(0,uptoIdx).reduce((s,[f,t]) => s.split(f).join(t), base);
+  function formSegments(base){
+    const bounds = [0]; let idx = 0;
+    events.forEach((e,i) => { if(i<3 && e.y>bounds[bounds.length-1]+1) bounds.push(e.y); });
+    bounds.push(years);
+    const segs = []; let cur = base, prevY = 0, evIdx = 0;
+    const boundaries = bounds.slice(1);
+    let lastForm = base;
+    segs.push({form:applyTo(base,0), from:0, to:boundaries[0]-1});
+    for(let bi=1; bi<boundaries.length; bi++){
+      while(evIdx<events.length && events[evIdx].y < boundaries[bi]) evIdx++;
+      const f = applyTo(base, evIdx);
+      segs.push({form:f, from:boundaries[bi-1], to:bi===boundaries.length-1?null:boundaries[bi]-1});
+    }
+    return segs;
+  }
+  lexemes.forEach(le => { le.forms = formSegments(le.base); le.form = le.forms[le.forms.length-1].form; });
+  // 派生词
+  const DERIV = [{tmpl:"-er",pos:"NOUN",cat:"AGENT"},{tmpl:"-ing",pos:"NOUN",cat:"NOMINAL"},{tmpl:"-place",pos:"NOUN",cat:"PLACE"},{tmpl:"big-",pos:"NOUN",cat:"AUG"},{tmpl:"little-",pos:"NOUN",cat:"DIM"}];
+  const derived = [];
+  lexemes.forEach(le => {
+    if(le.pos!=="VERB" && le.pos!=="NOUN") return;
+    if(!chance(0.14)) return;
+    const d = pick(DERIV.filter(x => x.pos===le.pos || (le.pos==="VERB"&&x.cat==="AGENT") || (le.pos==="VERB"&&x.cat==="NOMINAL")));
+    if(!d) return;
+    const g = d.tmpl.replace(/^/,"") + le.gloss;
+    const gloss = d.tmpl.startsWith("-") ? le.gloss + d.tmpl : d.tmpl + le.gloss;
+    const stem = le.form;
+    const aff = d.tmpl.startsWith("-") ? pick(["ka","ta","mi","nu","li","ra"]) : pick(["a","ma","pa","wa"]);
+    const form = d.tmpl.startsWith("-") ? stem + aff : aff + stem;
+    const nl = {lid:"gd"+derived.length, pos:d.pos, cid:"gd"+derived.length, gloss,
+      base:null, forms:le.forms.map(f => ({...f, form: d.tmpl.startsWith("-") ? f.form + aff : aff + f.form})),
+      deriv_from:le.lid};
+    nl.form = nl.forms[nl.forms.length-1].form;
+    derived.push(nl);
+  });
+  const all = [...lexemes, ...derived];
+  const words = all.map(le => ({
+    lid:le.lid, form:le.form, pos:le.pos, concept_id:le.cid, concept:le.gloss,
+    senses:[{concept:le.gloss, from:0}], etymon:"gen", deriv_from:le.deriv_from||null,
+    source_lang:null, born:0, died:null, transitivity:le.pos==="VERB"?(chance(.5)?"tr":"intr"):null,
+    animacy:le.pos==="NOUN"?"thing":null, register:"neutral", freq:1, irregular:false,
+    concept_zh:zhOf(le.gloss),
+    forms:(le.forms||[]).map(f => ({form:f.form, from:f.from, to:f.to, origin:"gen"}))
+  }));
+  // 音系与形态
+  const ph = {}; NU.forEach(v => ph[v] = {kind:"元音"});
+  const onSet = [...new Set(all.flatMap(le => (le.form||"").split("").filter(c => !NU.includes(c))))];
+  onSet.forEach(c => ph[c] = {kind:"辅音"});
+  const order = pick(["SOV","SVO","VSO","VOS","OSV","OVS"]);
+  const negForm = pick(["na","ma","nu","la"]), qForm = pick(["ka","ma","wa","ta"]);
+  const syntax = {order, adposition:pick(["preposition","postposition"]),
+    adj_noun:pick(["adj-noun","noun-adj"]), gen_noun:pick(["gen-noun","noun-gen"]),
+    question:pick(["final-particle","initial-particle"]), negation:pick(["preverbal","postverbal"]), fixed_order:true};
+  const affixes = [{key:"neg",form:negForm,gloss:"NEG"},{key:"q",form:qForm,gloss:"Q"},
+    {key:"past",form:pick(["ta","li","un"]),gloss:"PST"},{key:"pl",form:pick(["ri","mu","ko"]),gloss:"PL"}];
+  const morph = {type:pick(["isolating","agglutinative","fusional"]), order:pick(["prefix","suffix"]),
+    fusion:0.2+0.3*rng(), slot_order:{N:["root","pl"], V:["root","past"], NP:["neg","root","pl"]}};
+  // 例句
+  const nouns = words.filter(w=>w.pos==="NOUN"), verbs = words.filter(w=>w.pos==="VERB");
+  const sentences = [];
+  const kinds = ["declarative","interrogative","negative","declarative","declarative","interrogative"];
+  for(let i=0;i<8;i++){
+    const s = nouns[Math.floor(rng()*nouns.length)], v = verbs[Math.floor(rng()*verbs.length)], o = nouns[Math.floor(rng()*nouns.length)];
+    if(!s||!v) continue;
+    const parts = {S:{text:s.form,g:s.concept},V:{text:v.form,g:v.concept},O:{text:o.form,g:o.concept}};
+    const seq=[]; for(const r of order){ if(r==="S")seq.push(parts.S); else if(r==="O")seq.push(parts.O); else seq.push(parts.V); }
+    let toks = seq.map(p=>({text:p.text,g:p.g,cats:{}}));
+    if(kinds[i]==="negative") toks.splice(toks.findIndex(t=>t.g===parts.V.g),0,{text:negForm,g:"NEG",cats:{pol:"neg"}});
+    if(kinds[i]==="interrogative") toks.push({text:qForm,g:"Q",cats:{q:"yes"}});
+    sentences.push({kind:kinds[i],lang_id:"gen",year:Math.floor(rng()*years),era:"modern",
+      text:toks.map(t=>t.text).join(" "),gloss:toks.map(t=>t.g).join(" "),zh:toks.map(t=>zhOf(t.g)).join(""),tokens:toks});
+  }
+  return {lang_id:"gen-"+hashSeed(seedStr).toString(36), name:"新语 · 种子 "+seedStr, parent_id:null,
+    level:"generated", born:0, died:null, stress:pick(["initial","final","penultimate"]),
+    syllable:syllTpls.join(" / "), phonemes:ph, morph, affixes, syntax, innovations:[],
+    words, sentences};
+}
+
+/* ---------------- 词条抽屉 ---------------- */
+function kinOf(w){
+  return DATA.languages.flatMap((l,i) =>
+    l.words.filter(x => x.concept_id === w.concept_id && x.lid !== w.lid)
+        .map(x => ({...x, langName:l.name, idx:i})));
+}
+function openWord(lid){
+  const w = findLex(lid); if(!w) return;
+  const d = $("#drawer");
+  const forms = (w.forms||[]).map(f => `<li><span class="yr">${f.from}${f.to!=null?"–"+f.to:"–今"}</span><span class="frm">${esc(f.form)}</span></li>`).join("") || "<li>无历史形式</li>";
+  const senses = (w.senses||[]).map(s => `<li><span class="yr">${s.from}</span><span>${esc(s.concept||"")}${s.note?` <small style="color:var(--ink-faint)">· ${esc(s.note)}</small>`:""}</span></li>`).join("") || "<li>无义项史</li>";
+  const kin = kinOf(w);
+  d.innerHTML = `
+    <button class="close" id="closebtn" aria-label="关闭">×</button>
+    <h2 class="mono">${esc(w.form)}</h2>
+    <p class="sub">${esc(w.concept||"")} · ${esc(w.concept_zh||zhOf(w.concept))} · ${esc(w.pos)} · ${w.died!=null?`消亡于 ${w.died}`:"存活"}</p>
+    <h4>词形史</h4><ul class="timeline">${forms}</ul>
+    <h4>义项史</h4><ul class="timeline">${senses}</ul>
+    <h4>词源</h4>
+    <p>词源锚点 <span class="mono">${esc(w.etymon||"—")}</span></p>
+    ${w.deriv_from?`<p>派生自 <span class="mono">${esc(w.deriv_from)}</span></p>`:""}
+    ${w.source_lang?`<p>借自 <span class="mono">${esc(w.source_lang)}</span></p>`:""}
+    ${kin.length?`<h4>同概念词（跨语言）</h4><div class="kin">${kin.slice(0,60).map(k=>
+      `<span class="k ${k.idx===state.lang?"current":""}"><b>${esc(k.form)}</b> ${esc(k.langName)} · ${esc(k.pos)}</span>`).join("")}</div>`:""}
+  `;
+  d.classList.add("open"); d.setAttribute("aria-hidden","false"); $("#scrim").classList.add("open");
+  $("#closebtn").addEventListener("click", closeDrawer);
+  $("#closebtn").focus();
+}
+function closeDrawer(){
+  $("#drawer").classList.remove("open"); $("#drawer").setAttribute("aria-hidden","true");
+  $("#scrim").classList.remove("open");
+}
+
+init();
+</script>
+</body>
+</html>
