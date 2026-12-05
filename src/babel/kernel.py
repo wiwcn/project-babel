@@ -12,6 +12,7 @@ _CONSONANT_FEATURES = {
     "p": (("manner", "stop"), ("place", "bilabial"), ("voice", "voiceless")),
     "t": (("manner", "stop"), ("place", "alveolar"), ("voice", "voiceless")),
     "k": (("manner", "stop"), ("place", "velar"), ("voice", "voiceless")),
+    "f": (("manner", "fricative"), ("place", "labiodental"), ("voice", "voiceless")),
     "m": (("manner", "nasal"), ("place", "bilabial"), ("voice", "voiced")),
     "n": (("manner", "nasal"), ("place", "alveolar"), ("voice", "voiced")),
     "s": (("manner", "fricative"), ("place", "alveolar"), ("voice", "voiceless")),
@@ -40,17 +41,45 @@ _DEFAULT_CONCEPTS = (
     ("large", "adjective"),
     ("small", "adjective"),
 )
+SUPPORTED_CONSONANTS = frozenset(_CONSONANT_FEATURES)
+SUPPORTED_VOWELS = frozenset(_VOWEL_FEATURES)
 
 
-def generate_language(seed: int, name: str | None = None) -> LanguageState:
+def generate_language(
+    seed: int,
+    name: str | None = None,
+    *,
+    consonants: tuple[str, ...] | None = None,
+    vowels: tuple[str, ...] | None = None,
+    syllable_shape: str = "(C)V",
+    morphology_type: str = "agglutinative",
+    plural_suffix: str | None = None,
+    basic_word_order: str = "SOV",
+) -> LanguageState:
     """Build a reproducible starter language from one unsigned 64-bit seed.
 
     This is a bootstrap fixture, not a claim that the complete language is
     typologically realistic. Its inventory and templates are intentionally small.
     """
     rng = DeterministicRng(seed)
-    consonant_symbols = rng.sample(tuple(_CONSONANT_FEATURES), 5)
-    vowel_symbols = rng.sample(tuple(_VOWEL_FEATURES), 3)
+    if syllable_shape not in {"(C)V", "CV", "V"}:
+        raise ValueError(f"unsupported syllable shape: {syllable_shape}")
+    consonant_symbols = (
+        rng.sample(tuple(_CONSONANT_FEATURES), 5) if consonants is None else tuple(consonants)
+    )
+    vowel_symbols = rng.sample(tuple(_VOWEL_FEATURES), 3) if vowels is None else tuple(vowels)
+    if not consonant_symbols or not vowel_symbols:
+        raise ValueError("at least one consonant and one vowel are required")
+    if len(set(consonant_symbols)) != len(consonant_symbols):
+        raise ValueError("consonant inventory contains duplicate symbols")
+    if len(set(vowel_symbols)) != len(vowel_symbols):
+        raise ValueError("vowel inventory contains duplicate symbols")
+    unknown_consonants = set(consonant_symbols) - set(_CONSONANT_FEATURES)
+    unknown_vowels = set(vowel_symbols) - set(_VOWEL_FEATURES)
+    if unknown_consonants or unknown_vowels:
+        raise ValueError(
+            f"unsupported phoneme symbols: {sorted(unknown_consonants | unknown_vowels)}"
+        )
     phonemes = tuple(
         sorted(
             [
@@ -70,7 +99,7 @@ def generate_language(seed: int, name: str | None = None) -> LanguageState:
         syllable_count = 1 + rng.randbelow(2)
         form: list[str] = []
         for _ in range(syllable_count):
-            if rng.chance(3, 4):
+            if syllable_shape == "CV" or (syllable_shape == "(C)V" and rng.chance(3, 4)):
                 form.append(rng.choice(consonants))
             form.append(rng.choice(vowels))
         lexeme_id = f"lexeme.{concept.concept_id.removeprefix('concept.')}"
@@ -93,9 +122,12 @@ def generate_language(seed: int, name: str | None = None) -> LanguageState:
         sim_time=0,
         parent_state_id=None,
         phonemes=phonemes,
-        syllable_shape="(C)V",
+        syllable_shape=syllable_shape,
         concepts=concepts,
         lexicon=tuple(lexicon),
+        morphology_type=morphology_type,
+        plural_suffix=plural_suffix,
+        basic_word_order=basic_word_order,
     )
     validate_state(state)
     return state

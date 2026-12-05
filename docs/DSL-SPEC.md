@@ -1,22 +1,16 @@
-# Babel DSL 规范草案
+# Babel DSL 规范 0.1
 
-**状态：草案 0.1，尚未由实现验证。** 本文件定义迭代方向，解析器只可声称支持其实际覆盖的子集。
+**状态：** 有限可执行子集已实现；本规范不代表未来 DSL 全部能力。实现入口为 `babel.dsl.parse_dsl`。解析器遇到未知字段或语句会失败关闭。
 
-## 目标
+## 文件结构
 
-DSL 是结构化规则语言，不是自由文本提示。解析后得到类型化 AST；只有静态检查通过的 AST 才能进入模拟。源文件必须包含显式语言 ID 和 DSL 版本。未知语句、未知字段、重复键和未声明单位均为错误，不允许静默忽略。
-
-## 词法约定
-
-关键字大小写不敏感；标识符、ID 和字面量大小写保留。`#` 到行末为注释。空白与换行不影响语义。字符串使用双引号和 JSON 转义。概率使用十进制数，范围为 `[0,1]`，内部将由版本化规则量化为整数阈值。逻辑时间单位为“年”，除非语句定义其他单位。
-
-## 规范化示例
+UTF-8 文本由一个 `LANGUAGE` 声明和 `PHONOLOGY`、`MORPHOLOGY`、`SYNTAX` 必需块组成。`EVOLUTION` 块可选。每个块单独起行并以 `}` 结束；注释从 `#` 开始直到行尾。v0.1 不支持字符串中的字面 `#`。
 
 ```text
 LANGUAGE Proto-A VERSION 0.1
 
 PHONOLOGY {
-  CONSONANTS: p t k m n s
+  CONSONANTS: p t k f m n s
   VOWELS: a i u
   SYLLABLE: (C)V
 }
@@ -31,46 +25,37 @@ SYNTAX {
 }
 
 EVOLUTION {
-  RULE sound-fronting PRIORITY 10 FROM 0 TO 10000 {
+  RULE p-to-f PRIORITY 10 AT 1000 {
     SOUND_CHANGE p -> f / _ i
-    PROBABILITY 1.0
+    PROBABILITY 1/2
   }
 }
 ```
 
-字符串字面量是拼写/音段词法符号，不会绕过音系词法器。若 `p` 不在指定库存中，规则必须产生类型错误或明确的无效规则诊断。
+```python
+from babel import parse_dsl, simulate
 
-## 语法骨架（EBNF）
-
-```ebnf
-file          = language, declaration* ;
-language      = "LANGUAGE", identifier, "VERSION", version ;
-declaration   = phonology | morphology | syntax | evolution ;
-phonology     = "PHONOLOGY", "{", phonology_item*, "}" ;
-morphology    = "MORPHOLOGY", "{", morphology_item*, "}" ;
-syntax        = "SYNTAX", "{", syntax_item*, "}" ;
-evolution    = "EVOLUTION", "{", rule_block*, "}" ;
-rule_block    = "RULE", identifier, priority?, interval?, "{", rule_item*, "}" ;
-priority      = "PRIORITY", integer ;
-interval      = "FROM", integer, "TO", integer ;
-rule_item     = sound_change | probability | semantic_shift ;
-sound_change  = "SOUND_CHANGE", segment, "->", segment, "/", context ;
-context       = context_atom*, "_", context_atom* ;
-probability   = "PROBABILITY", decimal ;
+definition = parse_dsl(open("examples/proto_a.babel", encoding="utf-8").read())
+initial_state = definition.instantiate(seed=42)
+result = simulate(initial_state, definition.compile_plan(), until_year=10_000)
 ```
 
-本 EBNF 省略了列表、注释、形态与语法条目等细节。完整语法将在第一版解析器实现后同步收敛，不能用此骨架宣称已覆盖所有附件需求。
+`AT` 是事件实际应用的逻辑年份，必须大于初始状态年代。当前每个年份最多安排一条规则。规则优先级记录在类型化规则中；因同年规则暂不支持，优先级不会重排不同年份事件。
 
-## 静态类型与约束
+## v0.1 支持范围
 
-- 所有音变的输入/输出必须是已声明音段或在显式规则作用域内引入的音段。
-- 规则优先级与规则 ID 必须能构成确定总序；相同键冲突时拒绝运行。
-- 起止时间为非负整数且 `FROM <= TO`。
-- 规则条件引用必须解析到当前库存的结构化特征；未知特征为错误。
-- 词素与形态规则必须引用存在的词类/范畴。
-- 模块间触发关系必须有声明的输入事件类型及有效时间范围。
-- 解析、类型检查、静态冲突检查和运行期前提验证分别报告阶段、源码位置与错误码。
+音系库存目前使用内置音段目录，辅音为 `p t k f m n s l w`，元音为 `a e i o u`。目录中的每个音段都有版本化特征。音节模板限定为 `(C)V`、`CV` 或 `V`。形态类型限定为 agglutinative、fusional、analytic、polysynthetic、isolating；词序限定为 SOV、SVO、VSO、VOS、OVS、OSV。复数后缀是带引号的字符串，当前只接受由库存中的单字符音段组成的后缀。
 
-## 版本兼容
+音变规则形式为 `SOUND_CHANGE target -> replacement / left _ right`。左右环境是与目标相邻的音段序列；空侧写为空，例如 `p -> f / _ i` 表示在紧邻的 `i` 前改变。目标、输出和环境都必须引用当前声明的库存；音变不能在该语句中凭空引入音位。省略概率时默认 `1/1`，也可用整数分数或十进制数表示 `[0,1]` 内的概率。
 
-每个 AST 和规则集携带 DSL 版本。新版本不得改变已有版本的解释；迁移需显式工具及测试。规范化 AST 序列化与摘要规则也必须版本化。
+类型化定义可用 `instantiate(seed)` 生成确定性初始状态，并用 `compile_plan()` 转成当前调度器可执行的规则计划。词汇仍由内核固定的基础概念集初始化；DSL 声明的后缀、形态类型和语序会进入语言快照，但目前尚未有完整形态或句法生成器来应用这些配置。
+
+## 校验行为
+
+解析器检查唯一且位置正确的语言声明、必需块、重复块/字段/规则 ID、概率范围、重复模拟年份、已知音段、可用模板和合法语序。语法错误带有源码行号和稳定错误码。部分跨字段语义错误当前使用文件级行号，待 DSL 语法稳定后再收紧到具体声明位置。
+
+相同输入和 DSL 版本会产生等价类型化定义。执行还需要显式随机种子和截止年份；种子、规则版本和输入状态 ID 应与模拟结果一起保存。
+
+## 尚未实现
+
+v0.1 尚不支持语义变化、借词、概率扩散、规则作用域与继承、条件分支、同年多事件、规则冲突静态分析、规则禁用/版本迁移、时间区间及自定义音段特征定义。复数后缀也尚未作为形态规则施加到词项上。不得把这些能力记录为已完成。

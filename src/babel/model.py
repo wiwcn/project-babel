@@ -80,6 +80,9 @@ class LanguageState:
     syllable_shape: str
     concepts: tuple[Concept, ...]
     lexicon: tuple[Lexeme, ...]
+    morphology_type: str = "agglutinative"
+    plural_suffix: str | None = None
+    basic_word_order: str = "SOV"
     history: tuple[HistoryEvent, ...] = ()
 
     @property

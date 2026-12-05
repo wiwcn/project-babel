@@ -25,6 +25,9 @@ def state_payload(state: LanguageState) -> dict[str, Any]:
         "parent_state_id": state.parent_state_id,
         "phonemes": [asdict(item) for item in state.phonemes],
         "syllable_shape": state.syllable_shape,
+        "morphology_type": state.morphology_type,
+        "plural_suffix": state.plural_suffix,
+        "basic_word_order": state.basic_word_order,
         "concepts": [asdict(item) for item in state.concepts],
         "lexicon": [asdict(item) for item in state.lexicon],
         "history_event_ids": [item.event_id for item in state.history],
@@ -51,6 +54,20 @@ def validate_state(state: LanguageState) -> None:
         raise ValueError("simulation time cannot be negative")
     if not state.language_id or not state.name:
         raise ValueError("language ID and name must be non-empty")
+    if state.syllable_shape not in {"(C)V", "CV", "V"}:
+        raise ValueError(f"unsupported syllable shape {state.syllable_shape!r}")
+    if state.morphology_type not in {
+        "agglutinative",
+        "fusional",
+        "analytic",
+        "polysynthetic",
+        "isolating",
+    }:
+        raise ValueError(f"unsupported morphology type {state.morphology_type!r}")
+    if state.basic_word_order not in {"SOV", "SVO", "VSO", "VOS", "OVS", "OSV"}:
+        raise ValueError(f"unsupported basic word order {state.basic_word_order!r}")
+    if state.plural_suffix is not None and not state.plural_suffix:
+        raise ValueError("plural suffix cannot be empty")
 
     phoneme_symbols = [phoneme.symbol for phoneme in state.phonemes]
     if len(phoneme_symbols) != len(set(phoneme_symbols)):
@@ -145,6 +162,9 @@ def verify_history_chain(state: LanguageState) -> None:
         syllable_shape=state.syllable_shape,
         concepts=state.concepts,
         lexicon=initial_lexicon,
+        morphology_type=state.morphology_type,
+        plural_suffix=state.plural_suffix,
+        basic_word_order=state.basic_word_order,
     )
 
     for event in state.history:
@@ -184,6 +204,9 @@ def verify_history_chain(state: LanguageState) -> None:
             syllable_shape=current.syllable_shape,
             concepts=current.concepts,
             lexicon=next_lexicon,
+            morphology_type=current.morphology_type,
+            plural_suffix=current.plural_suffix,
+            basic_word_order=current.basic_word_order,
             history=current.history + (event,),
         )
 
@@ -212,6 +235,9 @@ def append_event(
         syllable_shape=state.syllable_shape,
         concepts=state.concepts,
         lexicon=state.lexicon if lexicon is None else lexicon,
+        morphology_type=state.morphology_type,
+        plural_suffix=state.plural_suffix,
+        basic_word_order=state.basic_word_order,
         history=state.history + (event,),
     )
     validate_state(updated)
